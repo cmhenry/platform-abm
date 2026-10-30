@@ -1,10 +1,9 @@
-.DS_STORE
-.venv
-.ipynb_checkpoints
-__pycache__
-CLAUDE.md
-.claude
-*.egg-info
+.DS_Store
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.egg-info/
 dist/
 build/
 .mypy_cache/
@@ -12,21 +11,7 @@ build/
 .pytest_cache/
 .coverage
 htmlcov/
-TASKLIST.md
 .worktrees/
 
-# LaTeX build artifacts
-draft/*.aux
-draft/*.bbl
-draft/*.blg
-draft/*.fdb_latexmk
-draft/*.fls
-draft/*.log
-draft/*.out
-draft/*.synctex.gz
-draft/*.toc
-draft/*.lof
-draft/*.lot
-draft/*.run.xml
-draft/*-blx.bib
-draft/*.pdf
+# Untracked LaTeX build files moved with the legacy tree
+archive/legacy-v1/draft/main.*
