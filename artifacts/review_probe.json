@@ -1,0 +1,1373 @@
+{
+  "concentration": {
+    "homogeneous,0.1": {
+      "final_pop_all": [
+        10,
+        10,
+        4
+      ],
+      "final_pop_hhi": 0.37500000000000006,
+      "target_dose_sum": {
+        "0": 19.200000000000014,
+        "1": 19.200000000000014
+      },
+      "target_hhi": 0.5,
+      "target_share": {
+        "0": 0.5,
+        "1": 0.5
+      }
+    },
+    "homogeneous,1.0": {
+      "final_pop_all": [
+        10,
+        10,
+        4
+      ],
+      "final_pop_hhi": 0.37500000000000006,
+      "target_dose_sum": {
+        "0": 19.200000000000014,
+        "1": 19.200000000000014
+      },
+      "target_hhi": 0.5,
+      "target_share": {
+        "0": 0.5,
+        "1": 0.5
+      }
+    },
+    "mixed,0.1": {
+      "final_pop_all": [
+        9,
+        8,
+        7
+      ],
+      "final_pop_hhi": 0.3368055555555556,
+      "target_dose_sum": {
+        "2": 167.20000000000022
+      },
+      "target_hhi": 1.0,
+      "target_share": {
+        "2": 1.0
+      }
+    },
+    "mixed,1.0": {
+      "final_pop_all": [
+        8,
+        8,
+        8
+      ],
+      "final_pop_hhi": 0.3333333333333333,
+      "target_dose_sum": {
+        "0": 14.56000000000001,
+        "1": 14.460000000000008
+      },
+      "target_hhi": 0.5000059371112676,
+      "target_share": {
+        "0": 0.5017229496898691,
+        "1": 0.4982770503101309
+      }
+    }
+  },
+  "event_count": 11532,
+  "focal_decomposition_by_cell": {
+    "homogeneous,0.1": {
+      "end_period_focal_harm": 0.04000000000000001,
+      "end_period_focal_pp": 160.0,
+      "end_period_focal_welfare": 0.5599999999999999,
+      "extremist_home_moves": 0,
+      "first_moves": [
+        {},
+        {},
+        {}
+      ],
+      "focal_end_home0_harm": 0.04000000000000001,
+      "focal_end_home0_welfare": 0.5599999999999999,
+      "focal_end_other_harm": null,
+      "focal_end_other_n": 0.0,
+      "focal_end_other_welfare": null,
+      "focal_pp": 160.0,
+      "focal_welfare": 0.5599999999999999,
+      "leaver_counts": [
+        0,
+        0,
+        0
+      ],
+      "stayers_pp": 160.0,
+      "stayers_welfare": 0.5599999999999999
+    },
+    "homogeneous,1.0": {
+      "end_period_focal_harm": 0.04000000000000001,
+      "end_period_focal_pp": 160.0,
+      "end_period_focal_welfare": 0.5599999999999999,
+      "extremist_home_moves": 0,
+      "first_moves": [
+        {},
+        {},
+        {}
+      ],
+      "focal_end_home0_harm": 0.04000000000000001,
+      "focal_end_home0_welfare": 0.5599999999999999,
+      "focal_end_other_harm": null,
+      "focal_end_other_n": 0.0,
+      "focal_end_other_welfare": null,
+      "focal_pp": 160.0,
+      "focal_welfare": 0.5599999999999999,
+      "leaver_counts": [
+        0,
+        0,
+        0
+      ],
+      "stayers_pp": 160.0,
+      "stayers_welfare": 0.5599999999999999
+    },
+    "mixed,0.1": {
+      "end_period_focal_harm": 0.0,
+      "end_period_focal_pp": 140.0,
+      "end_period_focal_welfare": 0.65,
+      "extremist_home_moves": 0,
+      "first_moves": [
+        {
+          "11": 0,
+          "12": 0,
+          "13": 0
+        },
+        {
+          "11": 0,
+          "12": 0,
+          "13": 0
+        },
+        {
+          "11": 0,
+          "12": 0,
+          "13": 0
+        }
+      ],
+      "focal_end_home0_harm": 0.0,
+      "focal_end_home0_welfare": 0.65,
+      "focal_end_other_harm": 0.3666666666666667,
+      "focal_end_other_n": 1.0,
+      "focal_end_other_welfare": 0.08333333333333331,
+      "focal_pp": 141.0,
+      "focal_welfare": 0.6459810874704491,
+      "leaver_counts": [
+        1,
+        1,
+        1
+      ],
+      "stayers_pp": 140.0,
+      "stayers_welfare": 0.65
+    },
+    "mixed,1.0": {
+      "end_period_focal_harm": 0.04000000000000001,
+      "end_period_focal_pp": 121.0,
+      "end_period_focal_welfare": 0.6571074380165288,
+      "extremist_home_moves": 0,
+      "first_moves": [
+        {
+          "10": 1,
+          "11": 0,
+          "12": 0,
+          "13": 0
+        },
+        {
+          "10": 1,
+          "11": 0,
+          "12": 0,
+          "13": 0
+        },
+        {
+          "10": 1,
+          "11": 0,
+          "12": 0,
+          "13": 0
+        }
+      ],
+      "focal_end_home0_harm": 0.04000000000000001,
+      "focal_end_home0_welfare": 0.6571074380165288,
+      "focal_end_other_harm": 0.006666666666666668,
+      "focal_end_other_n": 2.0,
+      "focal_end_other_welfare": 0.39333333333333337,
+      "focal_pp": 123.0,
+      "focal_welfare": 0.6528184281842818,
+      "leaver_counts": [
+        2,
+        2,
+        2
+      ],
+      "stayers_pp": 121.0,
+      "stayers_welfare": 0.6571074380165288
+    }
+  },
+  "focal_decomposition_raw": {
+    "(11, 'homogeneous', 0.1)": {
+      "all_mainstream_moves": [],
+      "end_period_focal_residents": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {},
+      "focal": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_home0": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_other": {
+        "alignment": null,
+        "harm": null,
+        "movement_cost": null,
+        "n": 0,
+        "welfare": null
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "leavers": []
+    },
+    "(11, 'homogeneous', 1.0)": {
+      "all_mainstream_moves": [],
+      "end_period_focal_residents": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {},
+      "focal": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_home0": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_other": {
+        "alignment": null,
+        "harm": null,
+        "movement_cost": null,
+        "n": 0,
+        "welfare": null
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "leavers": []
+    },
+    "(11, 'mixed', 0.1)": {
+      "all_mainstream_moves": [
+        {
+          "actor": 11,
+          "from": 0,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 13,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 12,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        }
+      ],
+      "end_period_focal_residents": {
+        "alignment": 0.65,
+        "harm": 0.0,
+        "movement_cost": 0.0,
+        "n": 140,
+        "welfare": 0.65
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "focal": {
+        "alignment": 0.650709219858156,
+        "harm": 0.0028368794326241137,
+        "movement_cost": 0.002127659574468085,
+        "n": 141,
+        "welfare": 0.6457446808510638
+      },
+      "focal_end_home0": {
+        "alignment": 0.65,
+        "harm": 0.0,
+        "movement_cost": 0.0,
+        "n": 140,
+        "welfare": 0.65
+      },
+      "focal_end_other": {
+        "alignment": 0.75,
+        "harm": 0.4,
+        "movement_cost": 0.3,
+        "n": 1,
+        "welfare": 0.04999999999999999
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.65,
+        "harm": 0.0,
+        "movement_cost": 0.0,
+        "n": 140,
+        "welfare": 0.65
+      },
+      "leavers": [
+        11
+      ]
+    },
+    "(11, 'mixed', 1.0)": {
+      "all_mainstream_moves": [
+        {
+          "actor": 11,
+          "from": 0,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 13,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 12,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 10,
+          "from": 0,
+          "period": 1,
+          "to": 2
+        }
+      ],
+      "end_period_focal_residents": {
+        "alignment": 0.6971074380165289,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 121,
+        "welfare": 0.6571074380165288
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {
+        "10": 1,
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "focal": {
+        "alignment": 0.6971544715447154,
+        "harm": 0.03934959349593497,
+        "movement_cost": 0.004878048780487805,
+        "n": 123,
+        "welfare": 0.6529268292682926
+      },
+      "focal_end_home0": {
+        "alignment": 0.6971074380165289,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 121,
+        "welfare": 0.6571074380165288
+      },
+      "focal_end_other": {
+        "alignment": 0.7,
+        "harm": 0.0,
+        "movement_cost": 0.3,
+        "n": 2,
+        "welfare": 0.4
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.6971074380165289,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 121,
+        "welfare": 0.6571074380165288
+      },
+      "leavers": [
+        10,
+        11
+      ]
+    },
+    "(22, 'homogeneous', 0.1)": {
+      "all_mainstream_moves": [],
+      "end_period_focal_residents": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {},
+      "focal": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_home0": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_other": {
+        "alignment": null,
+        "harm": null,
+        "movement_cost": null,
+        "n": 0,
+        "welfare": null
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "leavers": []
+    },
+    "(22, 'homogeneous', 1.0)": {
+      "all_mainstream_moves": [],
+      "end_period_focal_residents": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {},
+      "focal": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_home0": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_other": {
+        "alignment": null,
+        "harm": null,
+        "movement_cost": null,
+        "n": 0,
+        "welfare": null
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "leavers": []
+    },
+    "(22, 'mixed', 0.1)": {
+      "all_mainstream_moves": [
+        {
+          "actor": 11,
+          "from": 0,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 12,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 13,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        }
+      ],
+      "end_period_focal_residents": {
+        "alignment": 0.65,
+        "harm": 0.0,
+        "movement_cost": 0.0,
+        "n": 140,
+        "welfare": 0.65
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "focal": {
+        "alignment": 0.650709219858156,
+        "harm": 0.0028368794326241137,
+        "movement_cost": 0.002127659574468085,
+        "n": 141,
+        "welfare": 0.6457446808510638
+      },
+      "focal_end_home0": {
+        "alignment": 0.65,
+        "harm": 0.0,
+        "movement_cost": 0.0,
+        "n": 140,
+        "welfare": 0.65
+      },
+      "focal_end_other": {
+        "alignment": 0.75,
+        "harm": 0.4,
+        "movement_cost": 0.3,
+        "n": 1,
+        "welfare": 0.04999999999999999
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.65,
+        "harm": 0.0,
+        "movement_cost": 0.0,
+        "n": 140,
+        "welfare": 0.65
+      },
+      "leavers": [
+        11
+      ]
+    },
+    "(22, 'mixed', 1.0)": {
+      "all_mainstream_moves": [
+        {
+          "actor": 11,
+          "from": 0,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 12,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 13,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 10,
+          "from": 0,
+          "period": 1,
+          "to": 2
+        }
+      ],
+      "end_period_focal_residents": {
+        "alignment": 0.6971074380165289,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 121,
+        "welfare": 0.6571074380165288
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {
+        "10": 1,
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "focal": {
+        "alignment": 0.6971544715447154,
+        "harm": 0.03951219512195123,
+        "movement_cost": 0.004878048780487805,
+        "n": 123,
+        "welfare": 0.6527642276422764
+      },
+      "focal_end_home0": {
+        "alignment": 0.6971074380165289,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 121,
+        "welfare": 0.6571074380165288
+      },
+      "focal_end_other": {
+        "alignment": 0.7,
+        "harm": 0.010000000000000002,
+        "movement_cost": 0.3,
+        "n": 2,
+        "welfare": 0.39
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.6971074380165289,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 121,
+        "welfare": 0.6571074380165288
+      },
+      "leavers": [
+        10,
+        11
+      ]
+    },
+    "(33, 'homogeneous', 0.1)": {
+      "all_mainstream_moves": [],
+      "end_period_focal_residents": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {},
+      "focal": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_home0": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_other": {
+        "alignment": null,
+        "harm": null,
+        "movement_cost": null,
+        "n": 0,
+        "welfare": null
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "leavers": []
+    },
+    "(33, 'homogeneous', 1.0)": {
+      "all_mainstream_moves": [],
+      "end_period_focal_residents": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {},
+      "focal": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_home0": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "focal_end_other": {
+        "alignment": null,
+        "harm": null,
+        "movement_cost": null,
+        "n": 0,
+        "welfare": null
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.6,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 160,
+        "welfare": 0.5599999999999999
+      },
+      "leavers": []
+    },
+    "(33, 'mixed', 0.1)": {
+      "all_mainstream_moves": [
+        {
+          "actor": 13,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 12,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 11,
+          "from": 0,
+          "period": 0,
+          "to": 2
+        }
+      ],
+      "end_period_focal_residents": {
+        "alignment": 0.65,
+        "harm": 0.0,
+        "movement_cost": 0.0,
+        "n": 140,
+        "welfare": 0.65
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "focal": {
+        "alignment": 0.650709219858156,
+        "harm": 0.0021276595744680856,
+        "movement_cost": 0.002127659574468085,
+        "n": 141,
+        "welfare": 0.6464539007092199
+      },
+      "focal_end_home0": {
+        "alignment": 0.65,
+        "harm": 0.0,
+        "movement_cost": 0.0,
+        "n": 140,
+        "welfare": 0.65
+      },
+      "focal_end_other": {
+        "alignment": 0.75,
+        "harm": 0.30000000000000004,
+        "movement_cost": 0.3,
+        "n": 1,
+        "welfare": 0.14999999999999997
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.65,
+        "harm": 0.0,
+        "movement_cost": 0.0,
+        "n": 140,
+        "welfare": 0.65
+      },
+      "leavers": [
+        11
+      ]
+    },
+    "(33, 'mixed', 1.0)": {
+      "all_mainstream_moves": [
+        {
+          "actor": 13,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 12,
+          "from": 1,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 11,
+          "from": 0,
+          "period": 0,
+          "to": 2
+        },
+        {
+          "actor": 10,
+          "from": 0,
+          "period": 1,
+          "to": 2
+        }
+      ],
+      "end_period_focal_residents": {
+        "alignment": 0.6971074380165289,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 121,
+        "welfare": 0.6571074380165288
+      },
+      "extremist_home_moves": [],
+      "first_move_period": {
+        "10": 1,
+        "11": 0,
+        "12": 0,
+        "13": 0
+      },
+      "focal": {
+        "alignment": 0.6971544715447154,
+        "harm": 0.03951219512195123,
+        "movement_cost": 0.004878048780487805,
+        "n": 123,
+        "welfare": 0.6527642276422764
+      },
+      "focal_end_home0": {
+        "alignment": 0.6971074380165289,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 121,
+        "welfare": 0.6571074380165288
+      },
+      "focal_end_other": {
+        "alignment": 0.7,
+        "harm": 0.010000000000000002,
+        "movement_cost": 0.3,
+        "n": 2,
+        "welfare": 0.39
+      },
+      "initial_focal_stayers": {
+        "alignment": 0.6971074380165289,
+        "harm": 0.04000000000000001,
+        "movement_cost": 0.0,
+        "n": 121,
+        "welfare": 0.6571074380165288
+      },
+      "leavers": [
+        10,
+        11
+      ]
+    }
+  },
+  "independent_aggregation": {
+    "mismatch_count": 0,
+    "mismatch_runs": [],
+    "runs": 12
+  },
+  "provenance": {
+    "artifacts/events.jsonl": {
+      "actual": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+      "expected": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+      "match": true
+    },
+    "artifacts/figure.svg": {
+      "actual": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33",
+      "expected": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33",
+      "match": true
+    },
+    "artifacts/parameters.json": {
+      "actual": "9efac17ace429fde5c02d48187fe1f16c9dcb4b4fb54592b1280c15cb4f6817a",
+      "expected": "9efac17ace429fde5c02d48187fe1f16c9dcb4b4fb54592b1280c15cb4f6817a",
+      "match": true
+    },
+    "artifacts/results.csv": {
+      "actual": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+      "expected": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+      "match": true
+    },
+    "checks.json:events.jsonl": {
+      "actual": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+      "expected": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+      "match": true
+    },
+    "checks.json:figure.svg": {
+      "actual": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33",
+      "expected": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33",
+      "match": true
+    },
+    "checks.json:parameters.json": {
+      "actual": "9efac17ace429fde5c02d48187fe1f16c9dcb4b4fb54592b1280c15cb4f6817a",
+      "expected": "9efac17ace429fde5c02d48187fe1f16c9dcb4b4fb54592b1280c15cb4f6817a",
+      "match": true
+    },
+    "checks.json:report.md": {
+      "actual": "10f2dac88c496f688141ad59f228019b3a5f65563d98320b138fe2491aef5434",
+      "expected": "10f2dac88c496f688141ad59f228019b3a5f65563d98320b138fe2491aef5434",
+      "match": true
+    },
+    "checks.json:results.csv": {
+      "actual": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+      "expected": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+      "match": true
+    },
+    "scripts/check_model.py": {
+      "actual": "f40f8e8eb9b3e8a9799b5bc207088171845cc1c34164a90227e147376bc3b0ef",
+      "expected": "fa6ea3c2200302f0b1b45cb1926df760802fe9b8eb7b93a39ba685f7190be2e9",
+      "match": false
+    },
+    "scripts/run_experiment.py": {
+      "actual": "4e798b5549ee4381047533ce18526f6d1fa96c8f71bfb6034e4936cd0f034897",
+      "expected": "4e798b5549ee4381047533ce18526f6d1fa96c8f71bfb6034e4936cd0f034897",
+      "match": true
+    }
+  },
+  "provenance_match": false,
+  "report_tables": {
+    "cell_means": [
+      {
+        "cell": "homogeneous, cost 0.1",
+        "match": true,
+        "recomputed": [
+          "0.560",
+          "0.600",
+          "0.000",
+          "0.040",
+          "0.468",
+          "0.500",
+          "0.000",
+          "0.032",
+          "0.000",
+          "0.500"
+        ],
+        "report": [
+          "0.560",
+          "0.600",
+          "0.000",
+          "0.040",
+          "0.468",
+          "0.500",
+          "0.000",
+          "0.032",
+          "0.000",
+          "0.500"
+        ]
+      },
+      {
+        "cell": "homogeneous, cost 1.0",
+        "match": true,
+        "recomputed": [
+          "0.560",
+          "0.600",
+          "0.000",
+          "0.040",
+          "0.468",
+          "0.500",
+          "0.000",
+          "0.032",
+          "0.000",
+          "0.500"
+        ],
+        "report": [
+          "0.560",
+          "0.600",
+          "0.000",
+          "0.040",
+          "0.468",
+          "0.500",
+          "0.000",
+          "0.032",
+          "0.000",
+          "0.500"
+        ]
+      },
+      {
+        "cell": "mixed, cost 0.1",
+        "match": true,
+        "recomputed": [
+          "0.646",
+          "0.651",
+          "0.002",
+          "0.003",
+          "0.583",
+          "0.725",
+          "0.002",
+          "0.139",
+          "1.000",
+          "1.000"
+        ],
+        "report": [
+          "0.646",
+          "0.651",
+          "0.002",
+          "0.003",
+          "0.583",
+          "0.725",
+          "0.002",
+          "0.139",
+          "1.000",
+          "1.000"
+        ]
+      },
+      {
+        "cell": "mixed, cost 1.0",
+        "match": true,
+        "recomputed": [
+          "0.653",
+          "0.697",
+          "0.005",
+          "0.039",
+          "0.712",
+          "0.739",
+          "0.003",
+          "0.024",
+          "0.000",
+          "0.500"
+        ],
+        "report": [
+          "0.653",
+          "0.697",
+          "0.005",
+          "0.039",
+          "0.712",
+          "0.739",
+          "0.003",
+          "0.024",
+          "0.000",
+          "0.500"
+        ]
+      }
+    ],
+    "seed_deltas": [
+      {
+        "cost": 0.1,
+        "match": true,
+        "recomputed": [
+          "0.086",
+          "0.116",
+          "0.107",
+          "-0.037",
+          "0.225",
+          "0.002",
+          "1.000"
+        ],
+        "report": [
+          "0.086",
+          "0.116",
+          "0.107",
+          "-0.037",
+          "0.225",
+          "0.002",
+          "1.000"
+        ],
+        "seed": 11
+      },
+      {
+        "cost": 0.1,
+        "match": true,
+        "recomputed": [
+          "0.086",
+          "0.115",
+          "0.108",
+          "-0.037",
+          "0.225",
+          "0.002",
+          "1.000"
+        ],
+        "report": [
+          "0.086",
+          "0.115",
+          "0.108",
+          "-0.037",
+          "0.225",
+          "0.002",
+          "1.000"
+        ],
+        "seed": 22
+      },
+      {
+        "cost": 0.1,
+        "match": true,
+        "recomputed": [
+          "0.086",
+          "0.115",
+          "0.108",
+          "-0.038",
+          "0.225",
+          "0.002",
+          "1.000"
+        ],
+        "report": [
+          "0.086",
+          "0.115",
+          "0.108",
+          "-0.038",
+          "0.225",
+          "0.002",
+          "1.000"
+        ],
+        "seed": 33
+      },
+      {
+        "cost": 1.0,
+        "match": true,
+        "recomputed": [
+          "0.093",
+          "0.244",
+          "-0.008",
+          "-0.001",
+          "0.239",
+          "0.003",
+          "0.000"
+        ],
+        "report": [
+          "0.093",
+          "0.244",
+          "-0.008",
+          "-0.001",
+          "0.239",
+          "0.003",
+          "0.000"
+        ],
+        "seed": 11
+      },
+      {
+        "cost": 1.0,
+        "match": true,
+        "recomputed": [
+          "0.093",
+          "0.244",
+          "-0.008",
+          "-0.000",
+          "0.239",
+          "0.003",
+          "0.000"
+        ],
+        "report": [
+          "0.093",
+          "0.244",
+          "-0.008",
+          "-0.000",
+          "0.239",
+          "0.003",
+          "0.000"
+        ],
+        "seed": 22
+      },
+      {
+        "cost": 1.0,
+        "match": true,
+        "recomputed": [
+          "0.093",
+          "0.244",
+          "-0.008",
+          "-0.000",
+          "0.239",
+          "0.003",
+          "0.000"
+        ],
+        "report": [
+          "0.093",
+          "0.244",
+          "-0.008",
+          "-0.000",
+          "0.239",
+          "0.003",
+          "0.000"
+        ],
+        "seed": 33
+      }
+    ]
+  },
+  "results_rows": 12,
+  "seed_variation": {
+    "homogeneous,0.1": {
+      "focal_harm": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "focal_mainstream_welfare": [
+        0.56,
+        0.56,
+        0.56
+      ],
+      "mainstream_moves": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "system_alignment": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "system_harm": [
+        0.032,
+        0.032,
+        0.032
+      ],
+      "system_mainstream_welfare": [
+        0.468,
+        0.468,
+        0.468
+      ],
+      "target_hhi": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "total_harm_delivered": [
+        12.8,
+        12.8,
+        12.8
+      ]
+    },
+    "homogeneous,1.0": {
+      "focal_harm": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "focal_mainstream_welfare": [
+        0.56,
+        0.56,
+        0.56
+      ],
+      "mainstream_moves": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "system_alignment": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "system_harm": [
+        0.032,
+        0.032,
+        0.032
+      ],
+      "system_mainstream_welfare": [
+        0.468,
+        0.468,
+        0.468
+      ],
+      "target_hhi": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "total_harm_delivered": [
+        12.8,
+        12.8,
+        12.8
+      ]
+    },
+    "mixed,0.1": {
+      "focal_harm": [
+        0.0028368794,
+        0.0028368794,
+        0.0021276596
+      ],
+      "focal_mainstream_welfare": [
+        0.6457446809,
+        0.6457446809,
+        0.6464539007
+      ],
+      "mainstream_moves": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "system_alignment": [
+        0.725,
+        0.725,
+        0.725
+      ],
+      "system_harm": [
+        0.139,
+        0.1395,
+        0.1395
+      ],
+      "system_mainstream_welfare": [
+        0.58375,
+        0.58325,
+        0.58325
+      ],
+      "target_hhi": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "total_harm_delivered": [
+        55.6,
+        55.8,
+        55.8
+      ]
+    },
+    "mixed,1.0": {
+      "focal_harm": [
+        0.0393495935,
+        0.0395121951,
+        0.0395121951
+      ],
+      "focal_mainstream_welfare": [
+        0.6529268293,
+        0.6527642276,
+        0.6527642276
+      ],
+      "mainstream_moves": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "system_alignment": [
+        0.73925,
+        0.73925,
+        0.73925
+      ],
+      "system_harm": [
+        0.02415,
+        0.0242,
+        0.0242
+      ],
+      "system_mainstream_welfare": [
+        0.7121,
+        0.71205,
+        0.71205
+      ],
+      "target_hhi": [
+        0.5000021433,
+        0.5000085377,
+        0.5000085377
+      ],
+      "total_harm_delivered": [
+        9.66,
+        9.68,
+        9.68
+      ]
+    }
+  },
+  "snapshot_period_integrity": {
+    "first_errors": [],
+    "runs": 12,
+    "total_error_count": 0
+  },
+  "tie_probe": {
+    "preference": 0.3,
+    "raw_alternative_score": 0.35000000000000003,
+    "raw_alternative_would_win": true,
+    "raw_current_score": 0.35,
+    "selected_from_home0": 0,
+    "selected_from_home2": 2,
+    "selected_score": 0.35,
+    "tie_fix_keeps_home0": true
+  }
+}

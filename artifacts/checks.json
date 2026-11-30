@@ -1,0 +1,79 @@
+{
+  "artifact_hashes": {
+    "events.jsonl": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+    "figure.svg": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33",
+    "parameters.json": "9efac17ace429fde5c02d48187fe1f16c9dcb4b4fb54592b1280c15cb4f6817a",
+    "report.md": "10f2dac88c496f688141ad59f228019b3a5f65563d98320b138fe2491aef5434",
+    "results.csv": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce"
+  },
+  "checks": [
+    {
+      "detail": "alignment is a platform-index-free function of preference and governance",
+      "name": "alignment_formula",
+      "passed": true
+    },
+    {
+      "detail": "focal governance and permeability identical; +1 is permissive",
+      "name": "permeability_bundle",
+      "passed": true
+    },
+    {
+      "detail": "inactive/local/cross, high-cost suppression, and no-victim handling",
+      "name": "action_alternatives",
+      "passed": true
+    },
+    {
+      "detail": "mainstream sorting/deterrence, zero-population forecast, extremist home",
+      "name": "home_probes",
+      "passed": true
+    },
+    {
+      "detail": "12 runs, 961 events in first",
+      "name": "event_structure",
+      "passed": true
+    },
+    {
+      "detail": "960 attacks and 21 moves verified against live home state",
+      "name": "timeline_and_targeting",
+      "passed": true
+    },
+    {
+      "detail": "focal platform, movement cost, preferences, initial states and order matched",
+      "name": "treatment_isolation",
+      "passed": true
+    },
+    {
+      "detail": "24 agents and 4 extremists every period in every run",
+      "name": "fixed_population",
+      "passed": true
+    },
+    {
+      "detail": "12 rows and 492 fields reconcile from events",
+      "name": "event_to_results",
+      "passed": true
+    },
+    {
+      "detail": "nonempty focal denominators; minimum person-periods = 123",
+      "name": "focal_denominator",
+      "passed": true
+    },
+    {
+      "detail": [
+        "exact replay of all cells",
+        "per-period ordering and unique snapshots",
+        "analytic tie regression",
+        "extremist migration probe",
+        "zero-profit inactivity probe",
+        "independent home/action optimality and forecast replay",
+        "independent mainstream aggregation",
+        "SVG XML and plotted numeric labels"
+      ],
+      "name": "independent_supervisor_audit",
+      "passed": true
+    }
+  ],
+  "command": "python3 -B scripts/check_model.py",
+  "failed": 0,
+  "passed": 11,
+  "status": "pass"
+}
