@@ -79,3 +79,21 @@ The report labels the exercise a theoretical diagnostic, reports seed-level mixe
 - The treatment bundles platform 2's `+1` governance with higher permeability, so sorting gains and protection losses are not separable in this pilot.
 - The focal resident-at-activation metric includes post-move outcomes for agents who were focal residents at activation, which is why high-cost local harm can coexist with slightly higher focal welfare than low cost through composition; the fixed initial cohort column is the complementary view.
 - Only three seeds, deterministic decisions and one forecast rule were run. No sensitivity sweep, significance test or empirical calibration is claimed.
+
+## Supervisor review and recovery disposition
+
+### Native review inspected
+
+Both implementation and distinct critique workers completed and their full native final results were consumed; no replacement assignments were launched. The reviewer found no numerical or ledger defect but identified consequential focal-composition and direct-alignment-versus-sorting interpretation defects, accepted and addressed in `docs/supervisor-findings.md` rather than changing parameters after observing results.
+
+### Verification strengthened
+
+The supervisor added independent event/decision/aggregation replay, per-period snapshot completeness, tie/migration/inactivity probes, residential concentration and SVG numeric checks in `scripts/supervisor_audit.py`, also invoked by the required checker. Recovery execution passed 11/11 checks and independently regenerated `artifacts/supervisor-audit.json`; the review's claim that this audit file was absent does not match verified supervisor output.
+
+### External interruption and failed approval recovery
+
+The operator reports an external driver timeout, not exhaustion/reset of the original allocation; historical failure evidence remains outside this checkout and untouched. One serialized recovery edit of the report-generation block in `scripts/run_experiment.py` again returned `Edit approval denied by ACP client; file was not modified.`, so that edit was stopped as instructed without another route or retry; the tool result alone does not diagnose whether the approval was unanswered or rejected internally.
+
+### Honest blocked outcome
+
+The corrected interpretation and review disposition are preserved separately, but the generated report retains stale checker provenance and consequential presentation defects because the source edit could not complete through the approved handler. This is an unresolved external edit/approval boundary, not a scientific null or software-test failure; submission is blocked, with no `ready_for_review` completion and no claim of Default acceptance.

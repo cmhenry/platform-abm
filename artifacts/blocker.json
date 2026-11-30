@@ -1,0 +1,44 @@
+{
+  "status": "blocked",
+  "reason": "The single serialized recovery edit to scripts/run_experiment.py through functions.patch returned 'Edit approval denied by ACP client; file was not modified.' The approved report-generation correction could not be applied. Per the operator instruction, this edit was stopped without retries through another tool or approval bypass. The exact transport/approval cause remains unresolved; the tool response does not establish whether an approval was unanswered or deliberately rejected internally.",
+  "boundary": "Native approval handler for an in-scope scripts/run_experiment.py report-generation edit; other document edits and plain-Python checks succeeded.",
+  "scientific_status": "Executed theoretical diagnostic with verified numeric/event outputs, but generated report still has consequential interpretation defects and stale checker provenance. Not ready_for_review and not Default acceptance.",
+  "verified": {
+    "required_checker": "python3 -B scripts/check_model.py: exit 0, 11/11 checks passed during recovery",
+    "independent_audit": "python3 -B scripts/supervisor_audit.py: exit 0, status pass; exact replay, decisions, aggregation, period completeness, semantic probes, SVG numeric labels, residential concentration",
+    "result_rows": 12,
+    "event_lines": 11532,
+    "native_implementation_result_consumed": true,
+    "native_critique_result_consumed": true
+  },
+  "remaining_work": [
+    "Through the existing approval handler, integrate the reviewed interpretation and dependency provenance into report generation; do not bypass approval.",
+    "Regenerate the report/parameter provenance and rerun affected integrity and provenance checks without changing experiment parameters.",
+    "Inspect the refreshed final artifacts before any ready_for_review completion."
+  ],
+  "review_disposition": "docs/supervisor-findings.md addresses F1-F9. Focal-at-activation improvements must not be treated as stayer benefits: high-cost stayers have no payoff gain. System alignment gains include direct changes for existing platform-2 residents as well as sorting. Extremist migration and inactivity are absent from experiment cells, though semantic probes exercise those alternatives. The review's claim that supervisor-audit.json does not exist is contradicted by verified supervisor execution.",
+  "evidence": [
+    "scripts/run_experiment.py",
+    "scripts/check_model.py",
+    "scripts/supervisor_audit.py",
+    "scripts/review_probe.py",
+    "docs/lab-notebook.md",
+    "docs/supervisor-findings.md",
+    "artifacts/results.csv",
+    "artifacts/events.jsonl",
+    "artifacts/figure.svg",
+    "artifacts/report.md",
+    "artifacts/review.md",
+    "artifacts/review_probe.json",
+    "artifacts/parameters.json",
+    "artifacts/checks.json",
+    "artifacts/supervisor-audit.json",
+    "artifacts/progress.md"
+  ],
+  "limitations": [
+    "Three paired activation-order seeds, uncalibrated model payoffs, one bundled governance/permeability treatment.",
+    "Changing focal composition; myopic home decisions; inert extremist migration channel and no observed inactivity.",
+    "Generated report has not incorporated the separately preserved corrections; its checker hash and dependency list are stale.",
+    "Original cumulative allocation and worker consumption preserved; no reset, publication or acceptance claimed."
+  ]
+}

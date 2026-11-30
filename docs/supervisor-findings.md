@@ -19,3 +19,21 @@ Target-dose HHI in the main table is not residential concentration. The independ
 `python3 -B scripts/supervisor_audit.py` writes `artifacts/supervisor-audit.json`: exact deterministic replay of all cells, independent home/target decision and forecast checks, per-period activation/snapshot completeness, independent mainstream aggregation, analytic tie regression, extremist migration and zero-profit inactivity probes, and XML/numeric-label validation of the actual SVG. The required `python3 -B scripts/check_model.py` also executes these additional checks; its earlier ten checks alone did not independently validate every aggregation or enforce snapshot completeness at every boundary. Rendering was inspected structurally and numerically, not in a graphical viewer.
 
 The native review and supervisor disposition are recorded in `artifacts/review.md` and the lab notebook. Final acceptance belongs to Default, not the supervisor or reviewer.
+
+### Disposition of completed native review (F1–F9)
+
+**F1 accepted: the focal-at-activation mean must not be called a benefit to unchanged focal residents.** The review's never-moving focal communities have payoff 0.650 versus 0.610 for the same identities in homogeneous governance at low cost, but 0.660 versus 0.660 at high cost. Thus high-cost stayers gain nothing; the changing-denominator headline combines selection and departing-agent transition outcomes. Low-cost stayers gain 0.040 from diverted harm; fixed-initial-cohort gains include emigrants and are not on-platform welfare. These are descriptive post-treatment survivor comparisons, not a newly identified causal estimand.
+
+| Portfolio/cost | Focal-at-activation person-periods | Focal-at-activation payoff | Never-moving focal person-periods | Never-mover payoff | Same identities in homogeneous | Inactive/local/cross shares |
+|---|---:|---:|---:|---:|---:|---|
+| Homogeneous/either | 160 | 0.560 | 160 | 0.560 | 0.560 | 0/1/0 |
+| Mixed/low | 141 | 0.6460 | 140 | 0.650 | 0.610 | 0/0/1 |
+| Mixed/high | 123 | 0.6528 | 120 | 0.660 | 0.660 | 0/1/0 |
+
+**F2 accepted: direct alignment change plus sorting, not sorting alone.** The reviewer decomposes the system alignment gains into 0.120 from the four existing platform-2 residents, plus 0.105 (low cost) or 0.11925 (high cost) associated with movers. Accordingly, references above to a sorting gain mean the combined direct-and-sorting alignment gain, not a migration-only mechanism.
+
+**F3 and F5–F9 accepted as limits/disclosure corrections.** The inactive and extremist-migration alternatives are exercised by synthetic probes only; every actual extremist activation attacks and none changes home. The tie rule and near-identical structural seed outcomes limit robustness, and target-dose HHI is distinct from residential HHI; forecast population timing is documented above.
+
+**F4 accepted in part and verified:** the generated report's checker hash is stale, and its provenance omits the new audit dependency. The review's statement that `artifacts/supervisor-audit.json` does not exist is contradicted by supervisor execution: the file was written before the interruption and regenerated successfully during recovery; its current hashes identify the unchanged experiment and changed checker. The reviewer remains preserved as delivered rather than silently rewritten.
+
+**Submission boundary:** this supplement has NOT been integrated into the generated report. The single serialized recovery edit to `scripts/run_experiment.py` returned `Edit approval denied by ACP client; file was not modified.`; following the operator instruction, that edit was stopped without another route or retry. The exact transport cause is unresolved, and the report remains a draft with known interpretation/provenance defects; no ready-for-review completion is asserted.
