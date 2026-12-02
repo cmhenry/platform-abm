@@ -1,0 +1,23 @@
+{
+  "submitted_at": "2026-12-02T16:57:12.682931+00:00",
+  "reason": "completed first job; M1/L1 reporting corrections plus remote semantic checks; scientific design unchanged",
+  "job": {
+    "id": "sandbox-acceptance-01-cpu-v2",
+    "target": "compute-1",
+    "gpu": false,
+    "argv": [
+      "/usr/local/bin/python3",
+      "/input/scripts/compute_workload.py"
+    ]
+  },
+  "source_hashes": {
+    "scripts/check_model.py": "e3c174d2587a1518490be9f36277ead53487eb232a4fd5c5899b5044b48aa574",
+    "scripts/compute_workload.py": "a5327f82772bf4ecb09f5b81ce6e925ceff8871eb8552342c40559ecbd5b7fb1",
+    "scripts/run_experiment.py": "e8b4b7b343ab897b7073551cb21df727b1b467eeaca554ba80f2bcb8a2fa00ed",
+    "scripts/supervisor_audit.py": "2f0f4770518ccea5af7bcd2896553b276250a2f369665206784a5760b535890e",
+    "scripts/report_diagnostics.py": "c746ab5832e66c83ef2930081fb6bfd66b199d778cc81d6b206add026df663f4",
+    "scripts/inspect_native.py": "bf80f3304a86b33be3e19505d175c23a9b48ca496e935ce4519d9bc64e082934",
+    "scripts/acceptance_review_probe.py": "d12fb68c98351239f056759939a71a02528af76428f4e1eff28f6f220e9d82de",
+    "scripts/review_probe.py": "fe48d247679550ce1b5873eec1858d1f9518998cd7b109677184ce99faf4cdd0"
+  }
+}

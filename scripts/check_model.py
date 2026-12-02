@@ -11,15 +11,17 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
-ARTIFACTS = ROOT / "artifacts"
 sys.path.insert(0, str(SCRIPTS))
 
 import run_experiment as R  # noqa: E402
+
+ARTIFACTS = R.ARTIFACTS
 
 
 RESULTS: list[dict] = []
@@ -472,6 +474,130 @@ def check_fixed_population(runs: dict) -> str:
     return "24 agents and 4 extremists every period in every run"
 
 
+def check_report_provenance() -> str:
+    text = (ARTIFACTS / "report.md").read_text(encoding="utf-8")
+    entries = re.findall(r"- `([^`]+)`: `([0-9a-f]{64})`", text)
+    assert entries, "report has no hashed provenance entries"
+    listed = set()
+    for rel, expected in entries:
+        path = Path(rel)
+        if not path.is_absolute():
+            path = ROOT / path
+        assert path.exists(), f"provenance path missing: {rel}"
+        assert sha256_file(path) == expected, f"stale hash: {rel}"
+        listed.add(path.name)
+    required = {"run_experiment.py", "check_model.py",
+                "supervisor_audit.py", "report_diagnostics.py"}
+    assert required <= listed, (required - listed)
+    parameters = json.loads(
+        (ARTIFACTS / "parameters.json").read_text(encoding="utf-8"))
+    for rel, expected in parameters["provenance"].items():
+        path = Path(rel)
+        if not path.is_absolute():
+            path = ROOT / path
+        assert path.exists(), f"parameter provenance missing: {rel}"
+        assert sha256_file(path) == expected, f"stale parameter hash: {rel}"
+    return f"{len(entries)} report hashes and {len(parameters['provenance'])} parameter hashes match"
+
+
+def check_report_semantics() -> str:
+    text = (ARTIFACTS / "report.md").read_text(encoding="utf-8")
+    lowered = text.lower()
+    required = [
+        "focal-at-activation",
+        "changing denominator",
+        "fixed-initial",
+        "never-moving",
+        "post-treatment",
+        "direct alignment",
+        "sorting",
+        "myopic",
+        "not a requirement",
+        "target-dose hhi",
+        "residential hhi",
+        "end-period",
+        "rounded to 12",
+        "structural duplicates",
+        "inactive",
+        "local",
+        "cross",
+    ]
+    missing = [phrase for phrase in required if phrase not in lowered]
+    assert not missing, f"report missing semantics: {missing}"
+    forbidden = [
+        "platform count and concentration are fixed",
+        "focal mainstream welfare",
+        "sorting gains with lower system harm",
+    ]
+    present = [phrase for phrase in forbidden if phrase in lowered]
+    assert not present, f"report retains stale claims: {present}"
+    assert re.search(r"0\s+extremist home moves", lowered), \
+        "report must state observed extremist home-move count"
+    return f"{len(required)} semantic markers present; stale labels absent"
+
+
+def check_reporting_edges(events: list[dict]) -> str:
+    from copy import deepcopy
+    from report_diagnostics import build_diagnostics
+    diagnostics = build_diagnostics(events)
+    for metric, field in (("system welfare", "system_mainstream_welfare"),
+                          ("focal-at-activation welfare", "focal_mainstream_welfare"),
+                          ("fixed-initial cohort welfare", "focal_initial_cohort_welfare")):
+        ranges = []
+        for condition in R.CONDITIONS:
+            for cost in R.CROSS_COSTS:
+                values = [R.summarize(es)[field] for key, es in split_runs(events).items()
+                          if key[1:] == (condition, cost)]
+                ranges.append(max(values) - min(values))
+        assert close(diagnostics['invariance'][metric]['max_range'], max(ranges))
+    assert diagnostics['cells'][('mixed', 1.0)]['never_gain'] == 0.0
+    for mode in ('empty_focal', 'zero_harm'):
+        synthetic = deepcopy(events)
+        for event in synthetic:
+            if mode == 'empty_focal' and 'focal_resident_at_activation' in event:
+                event['focal_resident_at_activation'] = False
+            if mode == 'zero_harm':
+                if event['type'] == 'snapshot' and event['actor_type'] == 'mainstream':
+                    event['harm_received'] = 0.0
+                    event['welfare'] = event['alignment'] - event['movement_cost']
+                if event['type'] == 'activation' and event['actor_type'] == 'extremist':
+                    event.update(action='inactive', target=None, victims=[], doses=[],
+                                 dose=0.0, victim_count=0, attack_payoff=0.0, action_cost=0.0)
+        d = build_diagnostics(synthetic)
+        field = 'focal_welfare' if mode == 'empty_focal' else 'target_hhi'
+        assert all(cell[field] is None for cell in d['cells'].values())
+        rows = [R.rounded_row(R.summarize(es)) for es in split_runs(synthetic).values()]
+        text = R.build_report(rows, {}, d)
+        assert 'NA' in text
+    text = (ARTIFACTS / 'report.md').read_text()
+    assert '; only ' not in text
+    assert 'All N columns are person-periods' in text
+    return 'numeric welfare seed ranges, high-cost survivor null, zero-harm and empty-focal NA rendering'
+
+
+def persist_supervisor_audit() -> dict:
+    from supervisor_audit import audit
+    result = audit()
+    paths = [
+        SCRIPTS / "run_experiment.py",
+        SCRIPTS / "check_model.py",
+        SCRIPTS / "supervisor_audit.py",
+        SCRIPTS / "report_diagnostics.py",
+        ARTIFACTS / "events.jsonl",
+        ARTIFACTS / "results.csv",
+        ARTIFACTS / "figure.svg",
+        ARTIFACTS / "report.md",
+    ]
+    result["hashes"] = {
+        R.display_path(path): sha256_file(path)
+        for path in paths if path.exists()
+    }
+    (ARTIFACTS / "supervisor-audit.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8")
+    return result
+
+
 def main() -> None:
     print("check_model.py: loading artifacts")
     try:
@@ -499,8 +625,11 @@ def main() -> None:
                lambda: check_event_to_results(runs, results))
         record("focal_denominator",
                lambda: check_focal_denominator(results))
-        from supervisor_audit import audit
-        record("independent_supervisor_audit", lambda: audit()['checks'])
+        record("independent_supervisor_audit",
+               lambda: persist_supervisor_audit()["checks"])
+        record("report_provenance", check_report_provenance)
+        record("report_semantics", check_report_semantics)
+        record("reporting_edges_and_invariance", lambda: check_reporting_edges(events))
 
     passed = sum(1 for r in RESULTS if r["passed"])
     failed = len(RESULTS) - passed

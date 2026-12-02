@@ -19,11 +19,12 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ARTIFACTS = ROOT / "artifacts"
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import run_experiment as R  # noqa: E402
+
+ARTIFACTS = R.ARTIFACTS
 
 OUT = {}
 
@@ -341,11 +342,13 @@ def report_tables(text, results):
 
 def provenance():
     text = (ARTIFACTS / "report.md").read_text(encoding="utf-8")
-    entries = re.findall(
-        r"- `((?:artifacts|scripts)/[^`]+)`: `([0-9a-f]{64})`", text)
+    entries = re.findall(r"- `([^`]+)`: `([0-9a-f]{64})`", text)
     checks = {}
     for rel, expected in entries:
-        actual = sha256(ROOT / rel)
+        path = Path(rel)
+        if not path.is_absolute():
+            path = ROOT / path
+        actual = sha256(path)
         checks[rel] = {"expected": expected, "actual": actual,
                        "match": actual == expected}
     cj = json.loads((ARTIFACTS / "checks.json").read_text(encoding="utf-8"))

@@ -1,0 +1,21 @@
+{
+  "submitted_at": "2026-12-02T16:46:42.567653+00:00",
+  "job": {
+    "id": "sandbox-acceptance-01-cpu",
+    "target": "compute-1",
+    "gpu": false,
+    "argv": [
+      "/usr/local/bin/python3",
+      "/input/scripts/run_experiment.py"
+    ]
+  },
+  "request": "artifacts/job-requests/sandbox-acceptance-01-submit.json",
+  "source_hashes": {
+    "scripts/check_model.py": "95657946946e93ca5c25413eb72b783e9645ae6dc63f589f4f83363e798f49ee",
+    "scripts/run_experiment.py": "28de131752f50b2820e961c4d586aebc048b7e3f2c2f2d19d1a4088be0b83c11",
+    "scripts/supervisor_audit.py": "2f0f4770518ccea5af7bcd2896553b276250a2f369665206784a5760b535890e",
+    "scripts/report_diagnostics.py": "dbfd649f1fab7ce7d21a52b53de13c7b597cb79c940eec2cfb2457646e0820dd",
+    "scripts/inspect_native.py": "bf80f3304a86b33be3e19505d175c23a9b48ca496e935ce4519d9bc64e082934",
+    "scripts/review_probe.py": "fe48d247679550ce1b5873eec1858d1f9518998cd7b109677184ce99faf4cdd0"
+  }
+}

@@ -1,3 +1,5 @@
+> Historical disposition of the earlier interrupted attempt, preserved below. Current sandbox-acceptance-01 status (2026-12-02): the report-generation corrections are integrated; the new independent review and its disposition are in `artifacts/acceptance-review.md` and `docs/lab-notebook.md`. See `artifacts/progress.md` for current execution/submission status; historical statements about blocked edits below are not current status.
+
 ## Supervisor interpretation and inspection
 
 The mixed portfolio improved system mainstream model payoff in all three paired seeds at both cross-action costs. At low cost the mean difference decomposes as +0.225000 alignment minus 0.002250 movement minus 0.107333 additional harm = +0.115417 payoff; raids offset part, not all, of the sorting gain. At high cost the corresponding difference is +0.244067, with slightly lower received harm than homogeneous governance. These are within-model contrasts for one bundled intervention, not real-world causal estimates.

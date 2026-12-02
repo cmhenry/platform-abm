@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "checks": {
+    "event_results": "12 rows and 492 fields reconcile from events",
+    "reporting_fixes": "numeric welfare seed ranges, high-cost survivor null, zero-harm and empty-focal NA rendering",
+    "report_provenance": "15 report hashes and 4 parameter hashes match",
+    "treatment_isolation": "focal platform, movement cost, preferences, initial states and order matched"
+  },
+  "seconds": 0.3674923749640584,
+  "submitted_artifacts_unmodified": true
+}

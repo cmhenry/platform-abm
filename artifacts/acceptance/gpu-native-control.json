@@ -1,0 +1,7 @@
+{
+  "container_returncode": 0,
+  "exclusive_admission_rejected_second": true,
+  "stdout": "{\n  \"status\": \"pass\",\n  \"device\": \"NVIDIA L4\",\n  \"operation\": \"CUDA PTX vector addition\",\n  \"elements\": 256,\n  \"max_absolute_error\": 0.0,\n  \"research_inference\": false\n}\n",
+  "stderr": "",
+  "purpose": "mechanical GPU runtime preflight, not job-handoff acceptance"
+}

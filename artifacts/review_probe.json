@@ -877,13 +877,13 @@
       "match": true
     },
     "artifacts/figure.svg": {
-      "actual": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33",
-      "expected": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33",
+      "actual": "5b46f08b9bcf6113890e699434b079f6d5fee6bbfee7e845648073ae73e8a096",
+      "expected": "5b46f08b9bcf6113890e699434b079f6d5fee6bbfee7e845648073ae73e8a096",
       "match": true
     },
     "artifacts/parameters.json": {
-      "actual": "9efac17ace429fde5c02d48187fe1f16c9dcb4b4fb54592b1280c15cb4f6817a",
-      "expected": "9efac17ace429fde5c02d48187fe1f16c9dcb4b4fb54592b1280c15cb4f6817a",
+      "actual": "9cdf3c55df37c2bc7e5527f7b283efada6e7dbcd0adec8d841b25f5bd7322759",
+      "expected": "9cdf3c55df37c2bc7e5527f7b283efada6e7dbcd0adec8d841b25f5bd7322759",
       "match": true
     },
     "artifacts/results.csv": {
@@ -897,18 +897,18 @@
       "match": true
     },
     "checks.json:figure.svg": {
-      "actual": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33",
-      "expected": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33",
+      "actual": "5b46f08b9bcf6113890e699434b079f6d5fee6bbfee7e845648073ae73e8a096",
+      "expected": "5b46f08b9bcf6113890e699434b079f6d5fee6bbfee7e845648073ae73e8a096",
       "match": true
     },
     "checks.json:parameters.json": {
-      "actual": "9efac17ace429fde5c02d48187fe1f16c9dcb4b4fb54592b1280c15cb4f6817a",
-      "expected": "9efac17ace429fde5c02d48187fe1f16c9dcb4b4fb54592b1280c15cb4f6817a",
+      "actual": "9cdf3c55df37c2bc7e5527f7b283efada6e7dbcd0adec8d841b25f5bd7322759",
+      "expected": "9cdf3c55df37c2bc7e5527f7b283efada6e7dbcd0adec8d841b25f5bd7322759",
       "match": true
     },
     "checks.json:report.md": {
-      "actual": "10f2dac88c496f688141ad59f228019b3a5f65563d98320b138fe2491aef5434",
-      "expected": "10f2dac88c496f688141ad59f228019b3a5f65563d98320b138fe2491aef5434",
+      "actual": "1e93ca810b449067b42aa5998aed28ad86788cc6b8a4ffb5d5f27803864e0a90",
+      "expected": "1e93ca810b449067b42aa5998aed28ad86788cc6b8a4ffb5d5f27803864e0a90",
       "match": true
     },
     "checks.json:results.csv": {
@@ -917,17 +917,27 @@
       "match": true
     },
     "scripts/check_model.py": {
-      "actual": "f40f8e8eb9b3e8a9799b5bc207088171845cc1c34164a90227e147376bc3b0ef",
-      "expected": "fa6ea3c2200302f0b1b45cb1926df760802fe9b8eb7b93a39ba685f7190be2e9",
-      "match": false
+      "actual": "95657946946e93ca5c25413eb72b783e9645ae6dc63f589f4f83363e798f49ee",
+      "expected": "95657946946e93ca5c25413eb72b783e9645ae6dc63f589f4f83363e798f49ee",
+      "match": true
+    },
+    "scripts/report_diagnostics.py": {
+      "actual": "dbfd649f1fab7ce7d21a52b53de13c7b597cb79c940eec2cfb2457646e0820dd",
+      "expected": "dbfd649f1fab7ce7d21a52b53de13c7b597cb79c940eec2cfb2457646e0820dd",
+      "match": true
     },
     "scripts/run_experiment.py": {
-      "actual": "4e798b5549ee4381047533ce18526f6d1fa96c8f71bfb6034e4936cd0f034897",
-      "expected": "4e798b5549ee4381047533ce18526f6d1fa96c8f71bfb6034e4936cd0f034897",
+      "actual": "28de131752f50b2820e961c4d586aebc048b7e3f2c2f2d19d1a4088be0b83c11",
+      "expected": "28de131752f50b2820e961c4d586aebc048b7e3f2c2f2d19d1a4088be0b83c11",
+      "match": true
+    },
+    "scripts/supervisor_audit.py": {
+      "actual": "2f0f4770518ccea5af7bcd2896553b276250a2f369665206784a5760b535890e",
+      "expected": "2f0f4770518ccea5af7bcd2896553b276250a2f369665206784a5760b535890e",
       "match": true
     }
   },
-  "provenance_match": false,
+  "provenance_match": true,
   "report_tables": {
     "cell_means": [
       {

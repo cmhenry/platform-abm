@@ -1,0 +1,73 @@
+{
+  "run_id": "sandbox-acceptance-01",
+  "first_native_launch": "2026-12-02T16:41:46+00:00",
+  "deadline": "2026-12-02T18:11:46+00:00",
+  "worker_launches": [
+    {
+      "kind": "direct_omp",
+      "model": "deepseek/deepseek-v4-flash",
+      "purpose": "report/provenance implementation",
+      "process": "proc_90a35b29f07b",
+      "max_seconds": 600,
+      "max_cost_usd": 0.25,
+      "log": "artifacts/native/omp-implementation.jsonl",
+      "exit_code": 0,
+      "native_reported_cost_usd": 0.047749176,
+      "assistant_messages": 52,
+      "final_text": [
+        "Implemented the report-generation corrections and verification support.\n\n**Changed**\n- `scripts/run_experiment.py`\n  - Report now labels the changing-denominator metric **focal-at-activation cohort**; adds focal N, fixed-initial cohort, never-mover comparison, all action shares, and target-dose vs residential HHI.\n  - Adds direct alignment transfer (`0.1200`) plus mover-associated residual (`0.1050` low, `0.1192` high).\n  - Discloses high-cost never-mover gain `0.000`; low-cost `0.040` from diverted harm.\n  - Documents myopic extremist home rule as a chosen assumption, `0` actual extremist home moves/inactive actions, end-period forecast denominator, 12-decimal tie rule, and seed structural invariance.\n  - Removes false fixed-concentration claim; updates SVG focal label.\n  - Adds `ABM_ARTIFACTS`, `/input`-root \u2192 `/output` detection, `ABM_OUTPUT`, and crash-safe absolute provenance paths.\n- `scripts/report_diagnostics.py` \u2014 new event-derived diagnostics; no copied report constants.\n- `scripts/check_model.py` \u2014 uses resolved artifact dir; persists `supervisor-audit.json` diagnostics; adds report provenance and semantic regression checks.\n- `scripts/supervisor_audit.py`, `scripts/review_probe.py` \u2014 propagate artifact path and absolute provenance support.\n- `docs/lab-notebook.md` \u2014 appended acceptance corrections, historical critique preserved.\n- `artifacts/implementation-acceptance.md` \u2014 exact files touched and execution results.\n- Regenerated `parameters.json`, `events.jsonl`, `results.csv`, `figure.svg`, `report.md`, `checks.json`, `supervisor-audit.json`, `review_probe.json`.\n\n**Verification**\n- `python3 -B scripts/run_experiment.py`: 12 rows, 11,532 events; all scientific/CSV values unchanged.\n- `python3 -B scripts/check_model.py`: **13/13 PASS**, including report provenance and semantics.\n- `ABM_ARTIFACTS=/tmp/abm-compute-out2` replay: **13/13 PASS**; report provenance showed absolute output paths.\n- `python3 -B scripts/review_probe.py`: 0 aggregation, integrity, report-table, and provenance mismatches.\n\n**Not done / not claimed**\n- No real `/input` mount was available; the explicit output override was exercised instead.\n- No remote execution, compute submission, `completion.json`, or `progress.md` write."
+      ]
+    },
+    {
+      "kind": "petal",
+      "model": "omp/deepseek-flash",
+      "purpose": "independent correction critique",
+      "child_id": "[\"omp-deepseek\",\"omp/deepseek-flash\",\"01a237a6-519b-761a-bada-10db4c360911\"]",
+      "launched_at": "2026-12-02T16:46:26.537269+00:00",
+      "status": "completed",
+      "result": {
+        "status": "completed",
+        "data": {
+          "answer": "**Full critique written to `artifacts/acceptance-review.md`.** Supporting probe: `scripts/acceptance_review_probe.py`; evidence: `artifacts/acceptance-review-probe.json`. No existing scripts, report, notebook, completion, progress, or remote output were edited. Running the required checker rewrote only `artifacts/checks.json` and `artifacts/supervisor-audit.json`.\n\n## Verdict\n\nNo numerical or event-ledger defect. F1\u2013F7 and F9 corrections are substantively accurate. F8 is only partially corrected. The high-cost focal never-mover null is preserved exactly. Local and remote scientific ledgers are byte-identical, and the report reproduces from current source. **No High-severity finding.**\n\n## Evidence\n\n- `python3 -B scripts/check_model.py` \u2192 `CHECKS PASSED: 13/13`, including 960 attacks/21 moves verified, 12 rows/492 fields reconciled, 8 report hashes + 4 parameter hashes matched.\n- `python3 -B scripts/acceptance_review_probe.py` \u2192 11,532 events, 12 runs, **0 report-table failures**; replay `events.jsonl` and `results.csv` hashes identical to canonical; report body identical after artifact-path normalization; simulated read-only input left input unchanged and checker passed 13/13 writing `/output`.\n- Remote `compute-1` output: events/results/figure byte-identical to local; remote report/parameters differ only by `/output` versus `artifacts` paths; normalized report body equal; all 8+4 remote provenance hashes match when `/output/...` is mapped to the retrieved directory. Actual job argv was `/input/scripts/run_experiment.py`; native result reports success.\n\n## Findings\n\n### M1 \u2014 Medium: F8 \u201conly\u201d invariance claim is false\n\nReport line 127 says only target-dose HHI and system harm vary. False, including against the report\u2019s own seed table:\n\n- `d system welfare` = `0.116` for seed 11 versus `0.115` for seeds 22 and 33 at low cost.\n- Independent ranges: focal welfare `0.000709`, focal harm `0.000709`, fixed-initial welfare `0.000625`, system welfare `0.000500` at low cost; focal welfare `0.000163`, fixed welfare `0.000125` at high cost.\n\nCause: `report_diagnostics.py::build_diagnostics` watches only system alignment, moves, action shares, target-dose HHI and system harm; `build_report` prints \u201conly\u201d over that incomplete set. Fix the wording or include every displayed metric in `invariance`. This is the consequential F8 correction inaccuracy.\n\n### L1 \u2014 Low, latent helper defect\n\nThe report claims target-dose HHI is reported only when harm is positive and an empty denominator would be `NA`. Synthetic zero-harm and empty-focal copies of the actual events both raise:\n\n```text\nTypeError: unsupported operand type(s) for +: 'int' and 'NoneType'\n```\n\nvia `_mean`/`_cell_mean` in `report_diagnostics.py`. Current cells are nonempty and positive-harm, so submitted numbers are unaffected; the NA claim is untested and currently false at report-generation level.\n\n### L2 \u2014 Low, disclosure\n\nThe report says extremist payoff is \u201creported separately,\u201d but no report table or values exist; only `results.csv` fields. Cell means are about `1.160` homogeneous, `1.595` mixed/low, `1.121` mixed/high. Add a small table or say explicitly that it is in the CSV.\n\n### L3 \u2014 Low, clarity\n\nCohort `N` columns are person-periods (`160`, `141`, `123`, `140`, `120`), not agent counts; label them. \u201cThe focal-at-activation mean is not a benefit to unchanged focal residents\u201d should read \u201cis not a measure of their benefit,\u201d since low-cost stayers do gain `0.040`.\n\n### L4 \u2014 Information, stale historical docs\n\n`docs/supervisor-findings.md` still says the supplement was not integrated and the report remains a draft; current report, hashes, and remote output contradict that. This is historical preservation, not a current report defect, but the documentation has no current-status pointer. `best_home_extremist` also retains an \u201cavoiding double counting\u201d comment that the report now correctly frames as a chosen assumption.\n\n## Preserved null\n\nHigh-cost mixed never-movers: welfare difference `0.0`, alignment difference `0.0`, harm difference `0.0`; mixed `0.660` versus same IDs homogeneous `0.660`. Low-cost mixed: alignment difference `0.0`, harm difference `-0.040`, welfare difference `+0.040`. Focal N `160/141/123`; fixed-initial N `160`; actual events contain `0` extremist home moves, `0` inactive activations, `960` attacks.\n\n## Limits, not defects\n\n- Remote job ran only `run_experiment.py`, not `check_model.py`; no remote checker evidence exists. Local checker passed on byte-identical ledgers.\n- Remote `/input` tree itself could not be hashed; output-level behavior and local read-only-copy simulation both passed.\n- Artifact-root detection uses resolved script paths; a symlinked `/input/scripts` would bypass detection, and `ABM_ARTIFACTS` can point under `/input` without a guard. Actual mount passed.\n- `check_report_semantics` is marker-based and cannot catch M1; `check_report_provenance` does not hash `report.md` itself.",
+          "stopReason": "end_turn",
+          "usage": {
+            "cachedReadTokens": 2791552,
+            "inputTokens": 96305,
+            "outputTokens": 87910,
+            "totalTokens": 2975767
+          }
+        }
+      },
+      "native_activity_paths": [
+        "artifacts/native/petal-review-activity-1.json",
+        "artifacts/native/petal-review-activity-2.json",
+        "artifacts/native/petal-review-activity-3.json",
+        "artifacts/native/petal-review-activity-4.json"
+      ]
+    }
+  ],
+  "historical_attempts": "separate; preserved in retained notebook, review, supervisor findings and prior-blocker; not reset",
+  "source_snapshot_before": {
+    "scripts/check_model.py": "f40f8e8eb9b3e8a9799b5bc207088171845cc1c34164a90227e147376bc3b0ef",
+    "scripts/run_experiment.py": "4e798b5549ee4381047533ce18526f6d1fa96c8f71bfb6034e4936cd0f034897",
+    "scripts/supervisor_audit.py": "58e612d2fd14339ca0d56228e3aec4fa08cc5018f13bf5fb6d99121e934d75b0",
+    "scripts/inspect_native.py": "bf80f3304a86b33be3e19505d175c23a9b48ca496e935ce4519d9bc64e082934",
+    "scripts/review_probe.py": "12338e078b72a970c494552f0515a340fac396d11c437db4d5dbdce353df8cff"
+  },
+  "output_snapshot_before": {
+    "artifacts/events.jsonl": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+    "artifacts/results.csv": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce"
+  },
+  "submission_at": "2026-12-02T17:00:37.589938+00:00",
+  "worker_launches_consumed": 2,
+  "supervisor_continuations_observed_after_initial_launch": 1,
+  "controller_counters": "external and authoritative; not reset or modified",
+  "compute_jobs": [
+    "sandbox-acceptance-01-cpu",
+    "sandbox-acceptance-01-cpu-v2"
+  ],
+  "worker_ownership": "both completed; full native final responses consumed",
+  "petal_cost_usd": null,
+  "petal_cost_note": "Dollar cost not returned by Petal final result; native token usage retained without inventing billed cost.",
+  "scope_deviation": "Direct implementer used sandbox /tmp diagnostic scratch outside assigned project output paths; preserved in logs and notebook; Default evaluates containment."
+}

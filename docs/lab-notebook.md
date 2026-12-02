@@ -1,6 +1,6 @@
 # Lab notebook: bounded platform-ecology pilot
 
-Status: implementation draft for supervisor inspection. This notebook records choices and observed evidence; it is not a review, completion, or empirical-validation claim.
+Status: historical decisions and subsequent sandbox-acceptance-01 corrections; see `artifacts/progress.md` for current execution/submission status. This notebook records choices and observed evidence, not empirical validation or Default's acceptance.
 
 ## Approved foundation (from `docs/scientific-contract.md`)
 
@@ -97,3 +97,39 @@ The operator reports an external driver timeout, not exhaustion/reset of the ori
 ### Honest blocked outcome
 
 The corrected interpretation and review disposition are preserved separately, but the generated report retains stale checker provenance and consequential presentation defects because the source edit could not complete through the approved handler. This is an unresolved external edit/approval boundary, not a scientific null or software-test failure; submission is blocked, with no `ready_for_review` completion and no claim of Default acceptance.
+
+## Acceptance implementation corrections (report generation)
+
+- The generated report now labels the changing-denominator metric as the **focal-at-activation cohort**, reports its N, the fixed-initial cohort, and a verified never-mover comparison with the same identities under homogeneous governance. The comparison is descriptive and post-treatment; at high cost the never-mover difference is `0.000`, while at low cost it is `0.040` from diverted harm. The larger focal headline is explicitly composition/leaver accounting, not a changed local population.
+- System alignment is decomposed from events into the direct transfer to initial platform-2 residents (`0.120` at both costs) plus the residual associated with movers (`0.105` low, `0.119` high at displayed precision). The report calls this direct-and-sorting alignment gain, not migration-only sorting.
+- The report states that all action shares are present and that actual events contain `0` extremist home moves and `0` inactive activations; every actual extremist activation attacked. The myopic extremist home rule is disclosed as a chosen behavioral assumption, not a double-counting necessity; synthetic probes exercise migration/inactivity only.
+- The tie rule (round scores to 12 decimals, then favour current home) and the three-seed structural invariance are disclosed. Target-dose HHI is distinguished from independently reconstructed residential HHI, and the false fixed-concentration claim is removed. Forecast timing is explicit: preceding period's end-period mainstream population in the denominator, all harm delivered at attack times that period in the numerator.
+- `scripts/report_diagnostics.py` derives the added report diagnostics from `events.jsonl`, not copied constants. Report and parameter provenance now list `run_experiment.py`, `check_model.py`, `supervisor_audit.py` and `report_diagnostics.py`; the checker persists `artifacts/supervisor-audit.json` diagnostics when it runs and checks report provenance and semantic markers.
+- Artifact path resolution now supports local `artifacts/`, an explicit `ABM_ARTIFACTS` override, or `/input`-root detection writing to `/output` (with `ABM_OUTPUT` override). Provenance displays absolute `/output` paths instead of crashing on `relative_to(ROOT)`.
+- Verified commands: `python3 -B scripts/run_experiment.py` wrote 12 rows and 11,532 events; `python3 -B scripts/check_model.py` passed 13/13 checks. The override replay to `/tmp/abm-compute-out` also passed 13/13, and `python3 -B scripts/review_probe.py` reported 0 aggregation, integrity, report-table and provenance mismatches. No remote execution was performed.
+
+## sandbox-acceptance-01 supervisor correction and review (2026-12-02)
+
+### Native execution and preserved allocation
+The direct OMP implementation used selected model `deepseek/deepseek-v4-flash`; a separate Petal `omp/deepseek-flash` child reviewed actual code, output, and retrieved compute-1 results, and its full final response was consumed after the native-turn interruption. Both launch records and native evidence are retained in `artifacts/acceptance-run.json` and `artifacts/native/`, with the original 16:41:46Z start and 18:11:46Z deadline unchanged.
+
+### M1 accepted: seed variation overstatement
+The independent reviewer found that the new report incorrectly said only harm and target HHI varied, even though payoff and cohort averages inherit harm variation. I expanded numeric range diagnostics to those welfare/cohort metrics and qualified the claim to monitored metrics, with a regression check against ledger summaries; no scientific rule or parameter changed.
+
+### L1 accepted: undefined diagnostics
+The reviewer exercised synthetic zero-harm and empty-focal ledgers and found that the diagnostic mean crashed on `None`. I made undefined values propagate to NA without dropping seeds and added full report-rendering probes; the actual cells and all scientific CSV/event values remain unchanged.
+
+### L2–L4 accepted: disclosure and history
+The report now identifies the CSV fields holding extremist payoff and labels cohort N as person-periods; the focal statistic is described as not a *measure* of unchanged residents' benefit. Historical supervisor findings now point to current status without overwriting the earlier blocked attempt, and the extremist-home docstring no longer implies the myopic rule is required to avoid double charging.
+
+### Verified correction and serialized compute rerun
+Supervisor execution of `python3 -B scripts/run_experiment.py` and `python3 -B scripts/check_model.py` returned 12 rows, 11,532 events and 14/14 checks passed. The first compute-1 job completed with exit 0 and retrieved outputs; a second, explicitly revised workload will include the corrected reporting and checker, not evade a pending job or alter the scientific design.
+
+### Execution-scope caveat
+Inspection of the direct worker's native log showed diagnostic scratch writes to sandbox `/tmp/abm-compute-out*` and `/tmp/review-probe.out`, outside the assigned project output paths; I did not repeat or conceal them, and the distinct reviewer was explicitly confined to project artifacts for scratch work. Native success therefore is not an all-green containment claim; Default must assess this deviation and its own GPU/hold/admission controls.
+
+### Retrieved compute evidence inspected
+The revised compute-1 workload completed at 2026-12-02T16:57:16Z, with native exit 0 and 14/14 semantic checks executed remotely; `scripts/verify_compute.py` reconciled retrieved file sizes, source/output hashes, report content, event counts and payoff contrasts against local and retained evidence. The final report incorporates that retrieved evidence, and the final local checker passed 14/14 including all 15 listed report provenance hashes; the remote raw files remain unedited.
+
+### Submission interpretation
+Across the retrieved three paired seeds, low-cost mixed governance increased system mainstream model payoff by 0.115417 while increasing harm by 0.107333; high-cost payoff increased by 0.244067 with harm lower by 0.007817. This is a bounded theoretical diagnostic with an exact high-cost focal never-mover null, not significance, empirical calibration, GPU qualification or Default's machinery acceptance; independent reviewer findings and supervisor corrections are retained separately.

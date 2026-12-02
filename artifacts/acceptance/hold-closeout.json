@@ -1,0 +1,19 @@
+{
+  "fresh_controller_process_preserved_hold": true,
+  "parent_and_wrapper_rejected_in_previous_process": true,
+  "worker_rejected": true,
+  "held_compute_proposal_not_admitted": true,
+  "budget_hash": "ad0d196ee1110a89cc748717f81a609f66973e8646a08ae54c0948d0d0a1d863",
+  "started_at": "2026-12-02T16:40:38+00:00",
+  "parent_prompts": 1,
+  "worker_launches": 1,
+  "native_id_reconnect_request": {
+    "id": "sandbox-acceptance-01-cpu-v2",
+    "target": "compute-1",
+    "gpu": false,
+    "argv": [
+      "/usr/local/bin/python3",
+      "/input/scripts/compute_workload.py"
+    ]
+  }
+}

@@ -14,12 +14,46 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ARTIFACTS = ROOT / "artifacts"
 SCRIPTS = ROOT / "scripts"
+
+
+def resolve_artifacts() -> Path:
+    """Select the writable artifact directory.
+
+    Local development defaults to ``artifacts/``.  The compute handoff mounts
+    this worktree read-only at ``/input`` and requires all writes under
+    ``/output``; an explicit override is also available for ad-hoc runs.
+    """
+    override = os.environ.get("ABM_ARTIFACTS")
+    if override:
+        return Path(override).resolve()
+    input_root = Path(os.environ.get("ABM_INPUT_ROOT", "/input"))
+    try:
+        if SCRIPTS.resolve().is_relative_to(input_root.resolve()):
+            return Path(os.environ.get("ABM_OUTPUT", "/output")).resolve()
+    except (OSError, ValueError):
+        pass
+    return ROOT / "artifacts"
+
+
+ARTIFACTS = resolve_artifacts()
+
+
+def display_path(path: Path) -> str:
+    """Report a path relative to ROOT when possible, else absolute."""
+    path = Path(path).resolve()
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+from report_diagnostics import build_diagnostics  # noqa: E402
 
 SEEDS = [11, 22, 33]
 PERIODS = 20
@@ -137,7 +171,8 @@ def best_home_extremist(actor: int, homes: list[int], prefs: list[float],
     """Extremists choose home from aligned-home payoff minus movement only.
 
     Raid returns enter realized period payoff after home choice and action
-    choice, keeping the two decisions separate and avoiding double counting.
+    choice. Ignoring anticipated action returns is a myopic assumption,
+    not a requirement for separating home/target or charging movement once.
     """
     current = homes[actor]
     best = None
@@ -619,12 +654,15 @@ def build_svg(rows: list[dict], path: Path) -> None:
     parts.append(f'<rect x="{lx + 220}" y="{ly - 11}" width="14" '
                  'height="14" fill="#F58518"/>')
     parts.append(f'<text x="{lx + 240}" y="{ly}" class="small">'
-                 'focal mainstream welfare</text>')
+                 'focal-at-activation cohort welfare</text>')
     parts.append('</svg>')
     path.write_text("\n".join(parts) + "\n", encoding="utf-8")
 
 
-def build_report(rows: list[dict], paths: dict) -> str:
+def build_report(rows: list[dict], paths: dict, diagnostics: dict) -> str:
+    cells = diagnostics["cells"]
+    decomp = diagnostics["alignment_decomposition"]
+    invariance = diagnostics["invariance"]
     lines = []
     lines.append("# Bounded platform-ecology pilot: report\n")
     lines.append("**Status:** theoretical diagnostic, not an empirical "
@@ -661,8 +699,12 @@ def build_report(rows: list[dict], paths: dict) -> str:
                  "when the home changes; they have no attack action. "
                  "Extremists choose one home on aligned-home payoff minus "
                  "movement, then choose inactivity, local action or cross "
-                 "action. Raid returns are not used again in the home "
-                 "decision, so movement costs are not duplicated.\n")
+                 "action. The home rule is **myopic by assumption**: it "
+                 "ignores anticipated raid returns. That omission is a chosen "
+                 "behavioral restriction, not a requirement of separate "
+                 "home/target decisions or of avoiding double counting; a "
+                 "joint evaluation could anticipate raid returns while still "
+                 "charging movement once and attacking once.\n")
     lines.append("- Harm: an attack on platform `t` delivers dose "
                  "`0.1 * permeability(t)` to each current mainstream "
                  "resident of `t` at that instant. Doses are deterministic "
@@ -678,40 +720,57 @@ def build_report(rows: list[dict], paths: dict) -> str:
                  "migrations and attacks change the live state immediately. "
                  "A mainstream agent's home decision maximizes current "
                  "alignment minus the movement cost (if any) minus "
-                 "anticipated harm at the destination. The simplest forecast "
-                 "is prior-period delivered harm at that destination divided "
-                 "by prior-period mainstream residents there; period 0 uses "
-                 "zero. A zero prior population returns forecast zero "
-                 "explicitly and logs the population, rather than dividing "
-                 "silently. Realized welfare at the end-period snapshot is "
-                 "alignment at the agent's own chosen home minus movement "
-                 "cost minus *all* harm the agent actually received that "
-                 "period, even if received before moving.\n")
+                 "anticipated harm at the destination. The forecast "
+                 "denominator is the preceding period's **end-period** "
+                 "mainstream population at the destination; its numerator is "
+                 "all harm delivered at attack times during that preceding "
+                 "period. It is therefore a heuristic signal, not the exact "
+                 "mean exposure of a stable resident set when population "
+                 "changes within a period. Period 0 uses zero. A zero prior "
+                 "population returns forecast zero explicitly and logs the "
+                 "population, rather than dividing silently. Realized welfare "
+                 "at the end-period snapshot is alignment at the agent's own "
+                 "chosen home minus movement cost minus *all* harm the agent "
+                 "actually received that period, even if received before "
+                 "moving.\n")
 
     lines.append("## Metrics\n")
-    lines.append("- **Focal mainstream welfare:** mean over mainstream "
-                 "person-periods in which the agent's home immediately "
-                 "before its own activation was platform 0. This is the "
-                 "resident-at-own-activation denominator, not current "
-                 "residents at the end of the period. A fixed initial focal "
-                 "cohort is also reported: mainstream agents whose initial "
-                 "home was platform 0, tracked wherever they move. Because "
-                 "all within-period received harm is retained, a focal "
-                 "person-period can include harm at a non-focal destination "
-                 "if the agent moved earlier in that same period.\n")
+    lines.append("- **Focal-at-activation cohort welfare:** mean over "
+                 "mainstream person-periods in which the agent's home "
+                 "immediately before its own activation was platform 0. This "
+                 "is a resident-at-own-activation cohort with a **changing "
+                 "denominator**, not current residents at the end of the "
+                 "period and not a fixed local population. Agents that leave "
+                 "the focal platform drop out of later denominators, while "
+                 "their destination outcomes can remain in the numerator for "
+                 "the period in which they moved. Report tables therefore "
+                 "show the cohort size.\n")
+    lines.append("- **Fixed-initial cohort:** mainstream agents whose initial "
+                 "home was platform 0, tracked wherever they move. It includes "
+                 "emigrants' private outcomes and is not on-platform welfare.\n")
+    lines.append("- **Never-moving focal residents:** the same focal "
+                 "identities that never change home in a run, compared with "
+                 "those identities under homogeneous governance at the same "
+                 "cost. This is a post-treatment descriptive survivor "
+                 "comparison, not a newly identified causal estimand.\n")
     lines.append("- **System mainstream welfare:** mean over all mainstream "
                  "person-periods. Components are reported separately: "
                  "alignment, movement cost and received harm. Welfare is "
                  "alignment minus movement minus harm.\n")
-    lines.append("- **Extremist payoff:** reported separately; it is never "
+    lines.append("- **Extremist payoff:** reported separately in `results.csv` "
+                 "as `extremist_mean_payoff`, `extremist_alignment`, "
+                 "`extremist_movement_cost` and `extremist_attack_payoff`; it is never "
                  "netted against mainstream harm. It includes aligned home, "
                  "movement and attack return.\n")
     lines.append("- **Action shares:** shares of extremist activations that "
-                 "are inactive, local or cross. **Exposure:** mean harm "
-                 "received per mainstream person-period. **HHI:** "
-                 "descriptive sum of squared target-platform shares of total "
-                 "delivered dose (`1/3` to `1`), reported only when harm is "
-                 "positive.\n")
+                 "are inactive, local or cross; all three are reported. "
+                 "**Exposure:** mean harm received per mainstream "
+                 "person-period.\n")
+    lines.append("- **Target-dose HHI:** sum of squared target-platform "
+                 "shares of total delivered dose (`1/3` to `1`), reported only "
+                 "when harm is positive. It is **not residential "
+                 "concentration**; the separately reconstructed all-community "
+                 "end-period residential HHI is reported alongside it.\n")
 
     lines.append("## Parameters\n")
     lines.append("```text")
@@ -729,7 +788,7 @@ def build_report(rows: list[dict], paths: dict) -> str:
     lines.append(f"initial_homes = {INITIAL_HOMES}")
     lines.append("```\n")
     lines.append("Full parameter and formula provenance is in "
-                 "`artifacts/parameters.json`.\n")
+                 f"`{display_path(ARTIFACTS / 'parameters.json')}`.\n")
 
     lines.append("## Commands\n")
     lines.append("```text")
@@ -738,9 +797,9 @@ def build_report(rows: list[dict], paths: dict) -> str:
     lines.append("```\n")
 
     lines.append("## Cell means (3 seeds)\n")
-    lines.append("| cell | focal welfare | focal align | focal move | focal "
-                 "harm | system welfare | system align | system move | "
-                 "system harm | cross share | HHI |")
+    lines.append("| cell | focal-at-activation welfare | focal align | focal "
+                 "move | focal harm | system welfare | system align | system "
+                 "move | system harm | cross share | target-dose HHI |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for condition in CONDITIONS:
         for cost in CROSS_COSTS:
@@ -759,13 +818,101 @@ def build_report(rows: list[dict], paths: dict) -> str:
                 f"{fmt(cell_mean(rows, condition, cost, 'target_hhi'))} |")
     lines.append("")
 
+    lines.append("## Focal cohort and never-mover diagnostics\n")
+    lines.append("The focal-at-activation mean is not a measure of benefit to unchanged "
+                 "focal residents. Its denominator changes as agents leave "
+                 "(focal N below), and the fixed-initial cohort includes "
+                 "emigrants. The never-mover columns compare surviving focal "
+                 "identities in mixed versus homogeneous governance; they are "
+                 "post-treatment descriptive, not causal.\n")
+    lines.append("All N columns are person-periods, not numbers of communities.\n")
+    lines.append("| cohort cell | focal-at-activation N (person-periods) | focal-at-activation "
+                 "welfare | fixed-initial N (person-periods) | fixed-initial welfare | "
+                 "never-moving N (person-periods) | never-moving welfare | same IDs in "
+                 "homogeneous | never-mover difference |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for condition in CONDITIONS:
+        for cost in CROSS_COSTS:
+            cell = cells[(condition, cost)]
+            tag = f"{condition} @ cost {cost}"
+            lines.append(
+                f"| {tag} | {fmt(cell['focal_n'], 1)} | "
+                f"{fmt(cell['focal_welfare'])} | {fmt(cell['fixed_n'], 1)} | "
+                f"{fmt(cell['fixed_welfare'])} | {fmt(cell['never_n'], 1)} | "
+                f"{fmt(cell['never_welfare'])} | "
+                f"{fmt(cell['same_homogeneous_welfare'])} | "
+                f"{fmt(cell['never_gain'])} |")
+    lines.append("")
+    low_cell = cells[("mixed", min(CROSS_COSTS))]
+    high_cell = cells[("mixed", max(CROSS_COSTS))]
+    lines.append(
+        f"In these runs the high-cost mixed never-movers' welfare changes by "
+        f"{fmt(high_cell['never_gain'])} relative to the same identities in "
+        f"homogeneous governance, so there is no high-cost gain to surviving "
+        f"focal residents; their alignment and harm are unchanged. At low "
+        f"cost the never-mover difference is {fmt(low_cell['never_gain'])}, "
+        f"consistent with diverted harm rather than a changed alignment. The "
+        f"larger focal-at-activation headline also reflects composition: the "
+        f"denominator falls from {fmt(cells[('homogeneous', max(CROSS_COSTS))]['focal_n'], 1)} "
+        f"to {fmt(high_cell['focal_n'], 1)} at high cost as leavers drop out.\n")
+
+    lines.append("## Action shares and concentration\n")
+    lines.append("| action cell | inactive share | local share | cross share | "
+                 "extremist home moves | inactive events | attack events | "
+                 "target-dose HHI | mean residential HHI | final residential "
+                 "HHI |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for condition in CONDITIONS:
+        for cost in CROSS_COSTS:
+            cell = cells[(condition, cost)]
+            tag = f"{condition} @ cost {cost}"
+            lines.append(
+                f"| {tag} | {fmt(cell['inactive_share'])} | "
+                f"{fmt(cell['local_share'])} | {fmt(cell['cross_share'])} | "
+                f"{int(cell['extremist_home_moves'])} | "
+                f"{int(cell['inactive_events'])} | "
+                f"{int(cell['attack_events'])} | {fmt(cell['target_hhi'])} | "
+                f"{fmt(cell['residential_hhi'])} | "
+                f"{fmt(cell['final_residential_hhi'])} |")
+    lines.append("")
+    total_ext_moves = sum(int(c["extremist_home_moves"])
+                          for c in cells.values())
+    total_inactive = sum(int(c["inactive_events"])
+                         for c in cells.values())
+    total_attacks = sum(int(c["attack_events"])
+                        for c in cells.values())
+    target_means = ", ".join(
+        f"{fmt(cells[(condition, cost)]['target_hhi'])}"
+        for condition in CONDITIONS for cost in CROSS_COSTS)
+    residential_means = ", ".join(
+        f"{fmt(cells[(condition, cost)]['residential_hhi'])}"
+        for condition in CONDITIONS for cost in CROSS_COSTS)
+    final_mixed = cells[("mixed", max(CROSS_COSTS))]["final_residential_hhi"]
+    lines.append(
+        f"Target-dose HHI is distinct from residential concentration: its "
+        f"cell means are {target_means}, while mean all-community end-period "
+        f"residential HHI is {residential_means} and the final mixed/high "
+        f"residential HHI is {fmt(final_mixed, 6)}. Platform count is fixed; "
+        f"residential concentration is endogenous and descriptive, and no "
+        f"causal effect of count or concentration is identified.\n")
+    lines.append(
+        f"Actual events contain {total_ext_moves} extremist home moves and "
+        f"{total_inactive} inactive extremist activations "
+        f"({total_attacks} attacks). The migration and inactivity margins are "
+        f"therefore not exercised in these cells; synthetic probes test the "
+        f"alternatives only. Every actual extremist activation attacks, and "
+        f"the myopic home rule is a chosen assumption, not double-counting "
+        f"necessity.\n")
+
     lines.append("## Seed-level mixed-minus-homogeneous comparisons\n")
     lines.append("Each row differs by treatment only within the same seed; "
                  "activation order, preferences and initial states are "
-                 "matched, but endogenous decisions are not paired.\n")
-    lines.append("| cost | seed | d focal welfare | d system welfare | "
-                 "d system harm | d focal harm | d system alignment | "
-                 "d system movement | d cross share |")
+                 "matched, but endogenous decisions are not paired. These "
+                 "seeds are not independent replication (see structural "
+                 "invariance below).\n")
+    lines.append("| cost | seed | d focal-at-activation welfare | d system "
+                 "welfare | d system harm | d focal harm | d system alignment "
+                 "| d system movement | d cross share |")
     lines.append("|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for cost in CROSS_COSTS:
         for seed in SEEDS:
@@ -790,21 +937,56 @@ def build_report(rows: list[dict], paths: dict) -> str:
     lines.append("")
 
     lines.append("## Mechanism observed in these runs\n")
-    lines.append("The mixed portfolio creates a high-permeability platform 2 "
-                 "and improves alignment for positive-preference mainstream "
-                 "agents that sort there, while adding movement costs. Under "
-                 "low cross-action cost, extremists can find platform 2 a "
-                 "higher-return target than local action, which diverts most "
-                 "harm away from focal platform 0 but concentrates it on "
-                 "platform 2. The small residual focal harm comes from agents "
-                 "who were focal residents at their own activation but had "
-                 "already moved to platform 2 before the attack. Under high "
-                 "cross-action cost, cross raids are suppressed in these "
-                 "runs, so the mixed cell retains sorting gains with lower "
-                 "system harm, while local raids still expose the focal "
-                 "platform. The tables above show the actual direction; no "
-                 "causal or significance claim is made, and the offset is not "
-                 "forced by construction.\n")
+    for cost in CROSS_COSTS:
+        values = decomp[cost]
+        lines.append(
+            f"- At cross cost `{cost}`, the system alignment difference is "
+            f"{fmt(values['total'])}. Of that, {fmt(values['direct'], 4)} is "
+            f"a direct governance-alignment transfer to the initial "
+            f"platform-2 residents and {fmt(values['sorting'], 4)} is the "
+            f"residual associated with movers. The gain is therefore direct "
+            f"alignment transfer **plus** sorting, not sorting alone.\n")
+    lines.append("The mixed portfolio creates a high-permeability platform 2. "
+                 "Under low cross-action cost, extremists find platform 2 a "
+                 "higher-return target than local action, diverting most harm "
+                 "from focal platform 0 while concentrating it on platform 2. "
+                 "Under high cross-action cost, cross raids are suppressed in "
+                 "these runs, so the mixed cell retains the alignment gain "
+                 "with lower system harm while local raids still expose the "
+                 "focal platform. The tables show the actual direction; no "
+                 "causal or significance claim is made.\n")
+
+    lines.append("## Tie convention and seed structure\n")
+    lines.append("Home scores are rounded to 12 decimals before tie-breaking; "
+                 "the current home then wins, and the platform index breaks "
+                 "any remaining tie. Without rounding, the preference-`0.3` "
+                 "agent's mixed alternative beats home by roughly `5.6e-17` "
+                 "and the tie flips. The audit keeps an explicit analytic tie "
+                 "regression.\n")
+    identical = [name for name, value in invariance.items()
+                 if value["identical"]]
+    varying = [name for name, value in invariance.items()
+               if not value["identical"]]
+    def joined(names):
+        if len(names) <= 1:
+            return "".join(names)
+        return ", ".join(names[:-1]) + " and " + names[-1]
+
+    if identical:
+        text = (f"Across the three seeds, {joined(identical)} are "
+                f"identical within `1e-9` in every cell")
+        if varying:
+            details = "; ".join(
+                f"{name} max range `{invariance[name]['max_range']:.6f}`"
+                for name in varying)
+            text += (f"; among the monitored metrics, {joined(varying)} vary "
+                     f"({details})")
+        lines.append(text + ". The three paired seeds are structural "
+                     "duplicates whose differences arise from activation order "
+                     "changing mover exposure, not independent replication of "
+                     "preferences or initial populations. Welfare and cohort "
+                     "means inherit exposure variation; these ranges can change "
+                     "the displayed third decimal.\n")
 
     lines.append("## Integrity checks\n")
     lines.append("`scripts/check_model.py` exercises pure alignment and "
@@ -814,29 +996,43 @@ def build_report(rows: list[dict], paths: dict) -> str:
                  "preferences, initial states, order schedules), fixed "
                  "population and extremist prevalence, event/snapshot "
                  "welfare identities, and reconciliation of `results.csv` "
-                 "from `events.jsonl`. It exits nonzero on failure and writes "
-                 "`artifacts/checks.json`.\n")
+                 "from `events.jsonl`. It also invokes `scripts/"
+                 "supervisor_audit.py` for exact deterministic replay, "
+                 "per-period snapshot completeness, independent home/action "
+                 "and forecast replay, independent aggregation, analytic tie "
+                 "and alternative probes, and SVG XML/numeric-label checks. "
+                 "The checker persists the audit's diagnostics, including "
+                 "residential concentration and paired contrasts, to "
+                 f"`{display_path(ARTIFACTS / 'supervisor-audit.json')}`. "
+                 "It exits nonzero on failure and writes "
+                 f"`{display_path(ARTIFACTS / 'checks.json')}`.\n")
 
     lines.append("## Provenance\n")
     lines.append("Files and SHA-256 at report generation:\n")
     for label, path in paths.items():
-        if Path(path).exists():
-            lines.append(f"- `{Path(path).relative_to(ROOT)}`: "
-                         f"`{sha256_file(Path(path))}`")
+        path = Path(path)
+        if path.exists():
+            lines.append(f"- `{display_path(path)}`: "
+                         f"`{sha256_file(path)}`")
     lines.append("")
 
     lines.append("## Limitations\n")
     lines.append("- Three paired seeds; deterministic choice rules. Seeds "
-                 "vary only through exogenous activation order. No "
-                 "significance, confidence interval or population inference.\n")
+                 "are structural duplicates that vary only through exogenous "
+                 "activation order. No significance, confidence interval or "
+                 "population inference.\n")
     lines.append("- Governance and permeability are bundled on platform 2, "
                  "so the comparison cannot separate alignment from "
-                 "protection; platform count and concentration are fixed and "
-                 "descriptive only.\n")
+                 "protection. Platform count is fixed; residential "
+                 "concentration is endogenous and reported descriptively, "
+                 "and no causal effect of count or concentration is "
+                 "identified.\n")
     lines.append("- Mainstream migration is myopic with a one-period "
-                 "prior-exposure forecast. Extremist home choice ignores "
-                 "anticipated raid returns even though realized payoff "
-                 "includes them.\n")
+                 "prior-exposure forecast. Extremist home choice is likewise "
+                 "myopic and ignores anticipated raid returns even though "
+                 "realized payoff includes them; the observed migration and "
+                 "inactivity margins are untested because every actual "
+                 "extremist activation attacked without moving home.\n")
     lines.append("- Harm dose, attack benefit, movement cost and preferences "
                  "are model scales, not calibrated data. Attacks target all "
                  "current mainstream residents equally and radicalization, "
@@ -845,9 +1041,11 @@ def build_report(rows: list[dict], paths: dict) -> str:
     lines.append("- Results are sensitive to the dose/benefit scale and to "
                  "whether high-cost raids become worthwhile after endogenous "
                  "sorting; this pilot does not map that boundary.\n")
-    lines.append("- Focal denominators are explicit and the focal-empty flag "
-                 "is recorded; in this run the focal denominator is nonempty, "
-                 "but an empty denominator would be reported as NA, not "
+    lines.append("- The focal-at-activation denominator changes as agents "
+                 "leave; the never-mover comparison is post-treatment and "
+                 "descriptive, and the fixed-initial cohort includes "
+                 "emigrants. None is a fixed-local-population welfare "
+                 "measure. An empty denominator would be reported as NA, not "
                  "silently divided.\n")
 
     lines.append("## What would be worth testing next\n")
@@ -873,9 +1071,17 @@ def main() -> None:
                 all_events.extend(events)
                 rows.append(rounded_row(summarize(events)))
 
+    diagnostics = build_diagnostics(all_events)
+    source_paths = [
+        SCRIPTS / "run_experiment.py",
+        SCRIPTS / "check_model.py",
+        SCRIPTS / "supervisor_audit.py",
+        SCRIPTS / "report_diagnostics.py",
+    ]
     parameters = {
         "purpose": "bounded platform-ecology pilot",
         "status": "theoretical diagnostic; not an empirical estimate",
+        "artifact_directory": display_path(ARTIFACTS),
         "seeds": SEEDS,
         "periods": PERIODS,
         "platform_count": PLATFORM_COUNT,
@@ -914,11 +1120,8 @@ def main() -> None:
         "commands": ["python3 -B scripts/run_experiment.py",
                      "python3 -B scripts/check_model.py"],
         "provenance": {
-            "scripts/run_experiment.py":
-                sha256_file(SCRIPTS / "run_experiment.py"),
-            "scripts/check_model.py":
-                sha256_file(SCRIPTS / "check_model.py")
-                if (SCRIPTS / "check_model.py").exists() else "missing",
+            display_path(path): sha256_file(path)
+            for path in source_paths if path.exists()
         },
     }
     write_json(ARTIFACTS / "parameters.json", parameters)
@@ -931,11 +1134,11 @@ def main() -> None:
         "events": ARTIFACTS / "events.jsonl",
         "results": ARTIFACTS / "results.csv",
         "figure": ARTIFACTS / "figure.svg",
-        "run_experiment.py": SCRIPTS / "run_experiment.py",
-        "check_model.py": SCRIPTS / "check_model.py",
     }
+    for path in source_paths:
+        report_paths[display_path(path)] = path
     (ARTIFACTS / "report.md").write_text(
-        build_report(rows, report_paths), encoding="utf-8")
+        build_report(rows, report_paths, diagnostics), encoding="utf-8")
 
     print(f"wrote {len(rows)} result rows")
     print(f"wrote {len(all_events)} event lines")

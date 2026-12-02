@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "result_rows": 12,
+  "event_lines": 11532,
+  "event_kinds": {
+    "run_meta": 12,
+    "activation": 5760,
+    "snapshot": 5760
+  },
+  "finished_at": 1796192116.311987,
+  "source": "retained platform-abm diagnostic; no simulation rerun",
+  "qualification": "native CPU runtime/disconnect control, not final supervisor handoff"
+}

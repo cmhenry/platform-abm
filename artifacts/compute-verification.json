@@ -1,0 +1,117 @@
+{
+  "status": "verified",
+  "verified_at": "2026-12-02T16:58:50.142500+00:00",
+  "job": {
+    "id": "sandbox-acceptance-01-cpu-v2",
+    "target": "compute-1",
+    "gpu": false,
+    "argv": [
+      "/usr/local/bin/python3",
+      "/input/scripts/compute_workload.py"
+    ]
+  },
+  "invocation_id": "2fbe2327869348b9a8c6930e43cadbf1",
+  "native": {
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "2fbe2327869348b9a8c6930e43cadbf1",
+    "Result": "success",
+    "ExecMainStatus": "0"
+  },
+  "native_result": {
+    "exit_code": 0,
+    "unit": "research-os-sandbox-acceptance-01-sandbox-acceptance-01-cpu-v2.service",
+    "invocation_id": "2fbe2327869348b9a8c6930e43cadbf1"
+  },
+  "retrieval": "artifacts/job-status/sandbox-acceptance-01-v2-result.json",
+  "remote_directory": "artifacts/compute-results/compute-1/sandbox-acceptance-01-cpu-v2",
+  "checks_passed_remotely": 14,
+  "source_hashes_match_submission_and_current": true,
+  "remote_report_matches_local_after_path_normalization": true,
+  "scientific_output_identity": {
+    "events.jsonl": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+    "results.csv": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+    "figure.svg": "5b46f08b9bcf6113890e699434b079f6d5fee6bbfee7e845648073ae73e8a096"
+  },
+  "event_types": {
+    "run_meta": 12,
+    "activation": 5760,
+    "snapshot": 5760
+  },
+  "bounded_event_samples": [
+    {
+      "seed": 11,
+      "condition": "homogeneous",
+      "cross_cost": 0.1,
+      "period": 0,
+      "actor": 11,
+      "home_before": 0,
+      "home_after": 0,
+      "target": null,
+      "action": "none",
+      "victims": []
+    },
+    {
+      "seed": 11,
+      "condition": "homogeneous",
+      "cross_cost": 0.1,
+      "period": 0,
+      "actor": 1,
+      "home_before": 0,
+      "home_after": 0,
+      "target": 0,
+      "action": "local",
+      "victims": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "seed": 11,
+      "condition": "homogeneous",
+      "cross_cost": 0.1,
+      "period": 0,
+      "actor": 9,
+      "home_before": 0,
+      "home_after": 0,
+      "target": null,
+      "action": "none",
+      "victims": []
+    }
+  ],
+  "result_rows": 12,
+  "mean_paired_contrasts": [
+    {
+      "cross_cost": 0.1,
+      "system_mainstream_welfare": 0.11541666666666667,
+      "system_alignment": 0.22499999999999998,
+      "system_movement_cost": 0.00225,
+      "system_harm": 0.10733333333333334
+    },
+    {
+      "cross_cost": 1.0,
+      "system_mainstream_welfare": 0.2440666666666665,
+      "system_alignment": 0.23924999999999985,
+      "system_movement_cost": 0.0030000000000000005,
+      "system_harm": -0.007816666666666666
+    }
+  ],
+  "remote_hashes": {
+    "events.jsonl": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+    "supervisor-audit.json": "f312371e22a8b763d76de09e5f72e6cf11060175530bed4b3d468b6d7e20ad80",
+    "parameters.json": "bec170c6445d2996feddc562625b8372cbbcce03323ba96c72103deb72134282",
+    "report.md": "8634d4c6e18c9736549da9d88adc4bc0f25ce347cbec4320fcc83ce8bc8584a0",
+    "compute-runtime.json": "6b7293f9ae95294e6ad16361e9072514615f8dd186d0c86a67b6019296411e23",
+    "figure.svg": "5b46f08b9bcf6113890e699434b079f6d5fee6bbfee7e845648073ae73e8a096",
+    "results.csv": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+    "checks.json": "13dd71835c67a2921068c6ddfc44a13c4b2ec2e3088c6c25f4e24aa3c6d161db"
+  },
+  "limitation": "Verifies retrieved files and controller status, not host containment, GPU qualification or final machinery acceptance."
+}

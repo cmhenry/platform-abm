@@ -1,9 +1,9 @@
 {
   "artifact_hashes": {
     "events.jsonl": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
-    "figure.svg": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33",
-    "parameters.json": "9efac17ace429fde5c02d48187fe1f16c9dcb4b4fb54592b1280c15cb4f6817a",
-    "report.md": "10f2dac88c496f688141ad59f228019b3a5f65563d98320b138fe2491aef5434",
+    "figure.svg": "5b46f08b9bcf6113890e699434b079f6d5fee6bbfee7e845648073ae73e8a096",
+    "parameters.json": "93a87aa48bf69d24163351f5642b4b684bb196f29e3fc832c3e489ee6ef055ed",
+    "report.md": "0c01ca38ab68ec4d6ecf45fb4d49a0c60020469713ef3d00fc882ebd66cf9603",
     "results.csv": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce"
   },
   "checks": [
@@ -70,10 +70,25 @@
       ],
       "name": "independent_supervisor_audit",
       "passed": true
+    },
+    {
+      "detail": "15 report hashes and 4 parameter hashes match",
+      "name": "report_provenance",
+      "passed": true
+    },
+    {
+      "detail": "17 semantic markers present; stale labels absent",
+      "name": "report_semantics",
+      "passed": true
+    },
+    {
+      "detail": "numeric welfare seed ranges, high-cost survivor null, zero-harm and empty-focal NA rendering",
+      "name": "reporting_edges_and_invariance",
+      "passed": true
     }
   ],
   "command": "python3 -B scripts/check_model.py",
   "failed": 0,
-  "passed": 11,
+  "passed": 14,
   "status": "pass"
 }

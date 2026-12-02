@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 import run_experiment as R
 
 ROOT = Path(__file__).resolve().parent.parent
-A = ROOT / 'artifacts'
+A = R.ARTIFACTS
 
 def audit():
     events = [json.loads(s) for s in (A/'events.jsonl').read_text().splitlines()]
@@ -95,6 +95,10 @@ def audit():
 
 if __name__=='__main__':
     result=audit()
-    result['hashes']={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in ['scripts/run_experiment.py','scripts/check_model.py','artifacts/events.jsonl','artifacts/results.csv','artifacts/figure.svg']}
+    paths=[ROOT/'scripts/run_experiment.py',ROOT/'scripts/check_model.py',
+           ROOT/'scripts/supervisor_audit.py',ROOT/'scripts/report_diagnostics.py',
+           A/'events.jsonl',A/'results.csv',A/'figure.svg',A/'report.md']
+    result['hashes']={R.display_path(p):hashlib.sha256(p.read_bytes()).hexdigest()
+                      for p in paths if p.exists()}
     (A/'supervisor-audit.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))

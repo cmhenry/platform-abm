@@ -1,3 +1,5 @@
+> Historical status of the earlier `platform-ecology-autonomy-01` attempt. The separate `sandbox-acceptance-01` exercise passed its bounded machinery acceptance on 2026-12-02. Read `docs/sandbox-acceptance-results.md` and the corrected `artifacts/report.md` for current results. The historical account below remains unchanged.
+
 # Autonomous pilot: final blocked checkpoint
 
 This is an **unaccepted partial scientific result** from the Research OS machinery test. The supervisor completed implementation, actual experiments, semantic checks and independent critique, but could not apply its final report-generation correction through the native edit-approval path. `artifacts/blocker.json` is the final submitted disposition; no `completion.json` or scientific acceptance is claimed.

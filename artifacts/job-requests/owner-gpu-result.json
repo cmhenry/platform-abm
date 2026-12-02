@@ -1,0 +1,1 @@
+{"action":"result","job":{"id":"owner-gpu-control-01","target":"compute-2","gpu":true,"argv":["/bin/sh","-c","sleep 8; exec /usr/local/bin/python3 /input/scripts/acceptance/gpu_probe.py /output/gpu-control.json"]}}

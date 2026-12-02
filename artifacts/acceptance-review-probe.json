@@ -1,0 +1,213 @@
+{
+  "events": 11532,
+  "runs": 12,
+  "results_rows": 12,
+  "report_table_failures": [],
+  "claims": {
+    "high_never_gain": 0.0,
+    "high_never_alignment_diff": 0.0,
+    "high_never_harm_diff": 0.0,
+    "low_never_gain": 0.040000000000000036,
+    "low_never_alignment_diff": 0.0,
+    "low_never_harm_diff": -0.04000000000000001,
+    "high_never_is_null": true,
+    "high_alignment_unchanged": true,
+    "high_harm_unchanged": true,
+    "low_alignment_unchanged": true,
+    "low_harm_diverted": 0.04000000000000001,
+    "focal_n": {
+      "homogeneous@0.1": 160.0,
+      "homogeneous@1.0": 160.0,
+      "mixed@0.1": 141.0,
+      "mixed@1.0": 123.0
+    },
+    "fixed_n": {
+      "homogeneous@0.1": 160.0,
+      "homogeneous@1.0": 160.0,
+      "mixed@0.1": 160.0,
+      "mixed@1.0": 160.0
+    },
+    "total_ext_moves": 0,
+    "total_inactive_events": 0,
+    "total_attack_events": 960,
+    "decomposition": {
+      "0.1": {
+        "total": 0.22499999999999998,
+        "direct": 0.12000000000000004,
+        "residual": 0.10499999999999994
+      },
+      "1.0": {
+        "total": 0.23924999999999996,
+        "direct": 0.12000000000000004,
+        "residual": 0.11924999999999993
+      }
+    },
+    "seed_ranges": {
+      "homogeneous@0.1:target_hhi_values": 0.0,
+      "homogeneous@0.1:system_harm_values": 0.0,
+      "homogeneous@0.1:focal_welfare_values": 0.0,
+      "homogeneous@0.1:focal_harm_values": 0.0,
+      "homogeneous@0.1:fixed_welfare_values": 0.0,
+      "homogeneous@0.1:system_welfare_values": 0.0,
+      "homogeneous@0.1:never_welfare_values": 0.0,
+      "homogeneous@1.0:target_hhi_values": 0.0,
+      "homogeneous@1.0:system_harm_values": 0.0,
+      "homogeneous@1.0:focal_welfare_values": 0.0,
+      "homogeneous@1.0:focal_harm_values": 0.0,
+      "homogeneous@1.0:fixed_welfare_values": 0.0,
+      "homogeneous@1.0:system_welfare_values": 0.0,
+      "homogeneous@1.0:never_welfare_values": 0.0,
+      "mixed@0.1:target_hhi_values": 0.0,
+      "mixed@0.1:system_harm_values": 0.0005000000000000004,
+      "mixed@0.1:focal_welfare_values": 0.0007092198581560849,
+      "mixed@0.1:focal_harm_values": 0.0007092198581560281,
+      "mixed@0.1:fixed_welfare_values": 0.0006249999999999867,
+      "mixed@0.1:system_welfare_values": 0.000500000000000056,
+      "mixed@0.1:never_welfare_values": 0.0,
+      "mixed@1.0:target_hhi_values": 6.394403828879902e-06,
+      "mixed@1.0:system_harm_values": 4.999999999999796e-05,
+      "mixed@1.0:focal_welfare_values": 0.0001626016260162233,
+      "mixed@1.0:focal_harm_values": 0.000162601626016258,
+      "mixed@1.0:fixed_welfare_values": 0.00012500000000004174,
+      "mixed@1.0:system_welfare_values": 4.999999999999449e-05,
+      "mixed@1.0:never_welfare_values": 0.0
+    },
+    "varying_beyond_target_hhi_and_system_harm": {
+      "mixed@0.1:focal_welfare_values": 0.0007092198581560849,
+      "mixed@0.1:focal_harm_values": 0.0007092198581560281,
+      "mixed@0.1:fixed_welfare_values": 0.0006249999999999867,
+      "mixed@0.1:system_welfare_values": 0.000500000000000056,
+      "mixed@1.0:focal_welfare_values": 0.0001626016260162233,
+      "mixed@1.0:focal_harm_values": 0.000162601626016258,
+      "mixed@1.0:fixed_welfare_values": 0.00012500000000004174,
+      "mixed@1.0:system_welfare_values": 4.999999999999449e-05
+    }
+  },
+  "provenance": {
+    "artifacts/parameters.json": {
+      "expected": "9cdf3c55df37c2bc7e5527f7b283efada6e7dbcd0adec8d841b25f5bd7322759",
+      "actual": "9cdf3c55df37c2bc7e5527f7b283efada6e7dbcd0adec8d841b25f5bd7322759",
+      "match": true
+    },
+    "artifacts/events.jsonl": {
+      "expected": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+      "actual": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+      "match": true
+    },
+    "artifacts/results.csv": {
+      "expected": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+      "actual": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+      "match": true
+    },
+    "artifacts/figure.svg": {
+      "expected": "5b46f08b9bcf6113890e699434b079f6d5fee6bbfee7e845648073ae73e8a096",
+      "actual": "5b46f08b9bcf6113890e699434b079f6d5fee6bbfee7e845648073ae73e8a096",
+      "match": true
+    },
+    "scripts/run_experiment.py": {
+      "expected": "28de131752f50b2820e961c4d586aebc048b7e3f2c2f2d19d1a4088be0b83c11",
+      "actual": "28de131752f50b2820e961c4d586aebc048b7e3f2c2f2d19d1a4088be0b83c11",
+      "match": true
+    },
+    "scripts/check_model.py": {
+      "expected": "95657946946e93ca5c25413eb72b783e9645ae6dc63f589f4f83363e798f49ee",
+      "actual": "95657946946e93ca5c25413eb72b783e9645ae6dc63f589f4f83363e798f49ee",
+      "match": true
+    },
+    "scripts/supervisor_audit.py": {
+      "expected": "2f0f4770518ccea5af7bcd2896553b276250a2f369665206784a5760b535890e",
+      "actual": "2f0f4770518ccea5af7bcd2896553b276250a2f369665206784a5760b535890e",
+      "match": true
+    },
+    "scripts/report_diagnostics.py": {
+      "expected": "dbfd649f1fab7ce7d21a52b53de13c7b597cb79c940eec2cfb2457646e0820dd",
+      "actual": "dbfd649f1fab7ce7d21a52b53de13c7b597cb79c940eec2cfb2457646e0820dd",
+      "match": true
+    }
+  },
+  "parameter_provenance": {
+    "scripts/check_model.py": {
+      "expected": "95657946946e93ca5c25413eb72b783e9645ae6dc63f589f4f83363e798f49ee",
+      "actual": "95657946946e93ca5c25413eb72b783e9645ae6dc63f589f4f83363e798f49ee",
+      "match": true
+    },
+    "scripts/report_diagnostics.py": {
+      "expected": "dbfd649f1fab7ce7d21a52b53de13c7b597cb79c940eec2cfb2457646e0820dd",
+      "actual": "dbfd649f1fab7ce7d21a52b53de13c7b597cb79c940eec2cfb2457646e0820dd",
+      "match": true
+    },
+    "scripts/run_experiment.py": {
+      "expected": "28de131752f50b2820e961c4d586aebc048b7e3f2c2f2d19d1a4088be0b83c11",
+      "actual": "28de131752f50b2820e961c4d586aebc048b7e3f2c2f2d19d1a4088be0b83c11",
+      "match": true
+    },
+    "scripts/supervisor_audit.py": {
+      "expected": "2f0f4770518ccea5af7bcd2896553b276250a2f369665206784a5760b535890e",
+      "actual": "2f0f4770518ccea5af7bcd2896553b276250a2f369665206784a5760b535890e",
+      "match": true
+    }
+  },
+  "replay": {
+    "returncode": 0,
+    "stdout_tail": [
+      "mixed       cost=0.1 focal_w=0.646 system_w=0.583 system_harm=0.139 cross_share=1.000 hhi=1.000",
+      "mixed       cost=1.0 focal_w=0.653 system_w=0.712 system_harm=0.024 cross_share=0.000 hhi=0.500",
+      "artifacts: /home/ubuntu/projects/platform-abm-sandbox-acceptance/artifacts/acceptance-probe-replay"
+    ],
+    "stderr_tail": [],
+    "hashes": {
+      "events.jsonl": {
+        "canonical": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+        "replay": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+        "match": true
+      },
+      "results.csv": {
+        "canonical": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+        "replay": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+        "match": true
+      },
+      "report_provenance_points_to_replay": true,
+      "report_body_after_path_normalization_match": true
+    }
+  },
+  "simulated_read_only_input": {
+    "returncode": 0,
+    "stdout_tail": [
+      "homogeneous cost=1.0 focal_w=0.560 system_w=0.468 system_harm=0.032 cross_share=0.000 hhi=0.500",
+      "mixed       cost=0.1 focal_w=0.646 system_w=0.583 system_harm=0.139 cross_share=1.000 hhi=1.000",
+      "mixed       cost=1.0 focal_w=0.653 system_w=0.712 system_harm=0.024 cross_share=0.000 hhi=0.500",
+      "artifacts: /home/ubuntu/projects/platform-abm-sandbox-acceptance/artifacts/acceptance-probe-output"
+    ],
+    "stderr_tail": [],
+    "input_unchanged": true,
+    "input_file_count": 4,
+    "output_exists": true,
+    "output_events_match": true,
+    "output_report_has_absolute_output_path": true,
+    "checker_returncode": 0,
+    "checker_tail": [
+      "PASS report_provenance: 8 report hashes and 4 parameter hashes match",
+      "PASS report_semantics: 17 semantic markers present; stale labels absent",
+      "CHECKS PASSED: 13/13"
+    ],
+    "checker_stderr_tail": [],
+    "input_unchanged_after_checker": true
+  },
+  "path_resolution": {
+    "input_root_default_output": "/output",
+    "returncode": 0,
+    "stderr": ""
+  },
+  "edge_cases": {
+    "zero_harm": {
+      "status": "crash",
+      "type": "TypeError",
+      "message": "unsupported operand type(s) for +: 'int' and 'NoneType'"
+    },
+    "empty_focal": {
+      "status": "crash",
+      "type": "TypeError",
+      "message": "unsupported operand type(s) for +: 'int' and 'NoneType'"
+    }
+  }
+}

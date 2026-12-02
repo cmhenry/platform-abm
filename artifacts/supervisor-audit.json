@@ -1,7 +1,4 @@
 {
-  "status": "pass",
-  "event_count": 11532,
-  "result_rows": 12,
   "checks": [
     "exact replay of all cells",
     "per-period ordering and unique snapshots",
@@ -12,117 +9,123 @@
     "independent mainstream aggregation",
     "SVG XML and plotted numeric labels"
   ],
-  "residential_concentration": [
-    {
-      "seed": 11,
-      "condition": "homogeneous",
-      "cross_cost": 0.1,
-      "mean_residential_hhi": 0.37500000000000006,
-      "final_residential_hhi": 0.37500000000000006
-    },
-    {
-      "seed": 11,
-      "condition": "homogeneous",
-      "cross_cost": 1.0,
-      "mean_residential_hhi": 0.37500000000000006,
-      "final_residential_hhi": 0.37500000000000006
-    },
-    {
-      "seed": 11,
-      "condition": "mixed",
-      "cross_cost": 0.1,
-      "mean_residential_hhi": 0.3368055555555556,
-      "final_residential_hhi": 0.3368055555555556
-    },
-    {
-      "seed": 11,
-      "condition": "mixed",
-      "cross_cost": 1.0,
-      "mean_residential_hhi": 0.33350694444444445,
-      "final_residential_hhi": 0.3333333333333333
-    },
-    {
-      "seed": 22,
-      "condition": "homogeneous",
-      "cross_cost": 0.1,
-      "mean_residential_hhi": 0.37500000000000006,
-      "final_residential_hhi": 0.37500000000000006
-    },
-    {
-      "seed": 22,
-      "condition": "homogeneous",
-      "cross_cost": 1.0,
-      "mean_residential_hhi": 0.37500000000000006,
-      "final_residential_hhi": 0.37500000000000006
-    },
-    {
-      "seed": 22,
-      "condition": "mixed",
-      "cross_cost": 0.1,
-      "mean_residential_hhi": 0.3368055555555556,
-      "final_residential_hhi": 0.3368055555555556
-    },
-    {
-      "seed": 22,
-      "condition": "mixed",
-      "cross_cost": 1.0,
-      "mean_residential_hhi": 0.33350694444444445,
-      "final_residential_hhi": 0.3333333333333333
-    },
-    {
-      "seed": 33,
-      "condition": "homogeneous",
-      "cross_cost": 0.1,
-      "mean_residential_hhi": 0.37500000000000006,
-      "final_residential_hhi": 0.37500000000000006
-    },
-    {
-      "seed": 33,
-      "condition": "homogeneous",
-      "cross_cost": 1.0,
-      "mean_residential_hhi": 0.37500000000000006,
-      "final_residential_hhi": 0.37500000000000006
-    },
-    {
-      "seed": 33,
-      "condition": "mixed",
-      "cross_cost": 0.1,
-      "mean_residential_hhi": 0.3368055555555556,
-      "final_residential_hhi": 0.3368055555555556
-    },
-    {
-      "seed": 33,
-      "condition": "mixed",
-      "cross_cost": 1.0,
-      "mean_residential_hhi": 0.33350694444444445,
-      "final_residential_hhi": 0.3333333333333333
-    }
-  ],
+  "event_count": 11532,
+  "hashes": {
+    "artifacts/events.jsonl": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
+    "artifacts/figure.svg": "5b46f08b9bcf6113890e699434b079f6d5fee6bbfee7e845648073ae73e8a096",
+    "artifacts/report.md": "0c01ca38ab68ec4d6ecf45fb4d49a0c60020469713ef3d00fc882ebd66cf9603",
+    "artifacts/results.csv": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
+    "scripts/check_model.py": "e3c174d2587a1518490be9f36277ead53487eb232a4fd5c5899b5044b48aa574",
+    "scripts/report_diagnostics.py": "c746ab5832e66c83ef2930081fb6bfd66b199d778cc81d6b206add026df663f4",
+    "scripts/run_experiment.py": "e8b4b7b343ab897b7073551cb21df727b1b467eeaca554ba80f2bcb8a2fa00ed",
+    "scripts/supervisor_audit.py": "2f0f4770518ccea5af7bcd2896553b276250a2f369665206784a5760b535890e"
+  },
   "mean_paired_contrasts": [
     {
       "cross_cost": 0.1,
-      "system_mainstream_welfare": 0.11541666666666667,
+      "focal_initial_cohort_welfare": 0.050833333333333286,
+      "focal_mainstream_welfare": 0.0859810875,
       "system_alignment": 0.22499999999999998,
       "system_harm": 0.10733333333333334,
-      "system_movement_cost": 0.00225,
-      "focal_mainstream_welfare": 0.0859810875,
-      "focal_initial_cohort_welfare": 0.050833333333333286
+      "system_mainstream_welfare": 0.11541666666666667,
+      "system_movement_cost": 0.00225
     },
     {
       "cross_cost": 1.0,
-      "system_mainstream_welfare": 0.2440666666666666,
+      "focal_initial_cohort_welfare": 0.10404166666666659,
+      "focal_mainstream_welfare": 0.09281842816666663,
       "system_alignment": 0.23924999999999996,
       "system_harm": -0.007816666666666666,
-      "system_movement_cost": 0.003,
-      "focal_mainstream_welfare": 0.09281842816666663,
-      "focal_initial_cohort_welfare": 0.10404166666666659
+      "system_mainstream_welfare": 0.2440666666666666,
+      "system_movement_cost": 0.003
     }
   ],
-  "hashes": {
-    "scripts/run_experiment.py": "4e798b5549ee4381047533ce18526f6d1fa96c8f71bfb6034e4936cd0f034897",
-    "scripts/check_model.py": "f40f8e8eb9b3e8a9799b5bc207088171845cc1c34164a90227e147376bc3b0ef",
-    "artifacts/events.jsonl": "92f5666440703541e53ef227285b22de4ff27fef29a873ab68fd17a389c9ba76",
-    "artifacts/results.csv": "5b982f4c9172c3c63daee30785a1f5c98604c47df67572b32cfdeba642c6c3ce",
-    "artifacts/figure.svg": "c3a043ff126d4fd0e0f149e0c9e2158502ab276a0a82af512298661e23ef8b33"
-  }
+  "residential_concentration": [
+    {
+      "condition": "homogeneous",
+      "cross_cost": 0.1,
+      "final_residential_hhi": 0.37500000000000006,
+      "mean_residential_hhi": 0.37500000000000006,
+      "seed": 11
+    },
+    {
+      "condition": "homogeneous",
+      "cross_cost": 1.0,
+      "final_residential_hhi": 0.37500000000000006,
+      "mean_residential_hhi": 0.37500000000000006,
+      "seed": 11
+    },
+    {
+      "condition": "mixed",
+      "cross_cost": 0.1,
+      "final_residential_hhi": 0.3368055555555556,
+      "mean_residential_hhi": 0.3368055555555556,
+      "seed": 11
+    },
+    {
+      "condition": "mixed",
+      "cross_cost": 1.0,
+      "final_residential_hhi": 0.3333333333333333,
+      "mean_residential_hhi": 0.33350694444444445,
+      "seed": 11
+    },
+    {
+      "condition": "homogeneous",
+      "cross_cost": 0.1,
+      "final_residential_hhi": 0.37500000000000006,
+      "mean_residential_hhi": 0.37500000000000006,
+      "seed": 22
+    },
+    {
+      "condition": "homogeneous",
+      "cross_cost": 1.0,
+      "final_residential_hhi": 0.37500000000000006,
+      "mean_residential_hhi": 0.37500000000000006,
+      "seed": 22
+    },
+    {
+      "condition": "mixed",
+      "cross_cost": 0.1,
+      "final_residential_hhi": 0.3368055555555556,
+      "mean_residential_hhi": 0.3368055555555556,
+      "seed": 22
+    },
+    {
+      "condition": "mixed",
+      "cross_cost": 1.0,
+      "final_residential_hhi": 0.3333333333333333,
+      "mean_residential_hhi": 0.33350694444444445,
+      "seed": 22
+    },
+    {
+      "condition": "homogeneous",
+      "cross_cost": 0.1,
+      "final_residential_hhi": 0.37500000000000006,
+      "mean_residential_hhi": 0.37500000000000006,
+      "seed": 33
+    },
+    {
+      "condition": "homogeneous",
+      "cross_cost": 1.0,
+      "final_residential_hhi": 0.37500000000000006,
+      "mean_residential_hhi": 0.37500000000000006,
+      "seed": 33
+    },
+    {
+      "condition": "mixed",
+      "cross_cost": 0.1,
+      "final_residential_hhi": 0.3368055555555556,
+      "mean_residential_hhi": 0.3368055555555556,
+      "seed": 33
+    },
+    {
+      "condition": "mixed",
+      "cross_cost": 1.0,
+      "final_residential_hhi": 0.3333333333333333,
+      "mean_residential_hhi": 0.33350694444444445,
+      "seed": 33
+    }
+  ],
+  "result_rows": 12,
+  "status": "pass"
 }

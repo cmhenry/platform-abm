@@ -1,0 +1,156 @@
+{
+  "activation_order": "random.Random(seed*100003 + period*7919), shuffle all agent ids",
+  "artifact_directory": "/output",
+  "attack_benefit": 1.0,
+  "cells": [
+    {
+      "condition": "homogeneous",
+      "cross_cost": 0.1
+    },
+    {
+      "condition": "homogeneous",
+      "cross_cost": 1.0
+    },
+    {
+      "condition": "mixed",
+      "cross_cost": 0.1
+    },
+    {
+      "condition": "mixed",
+      "cross_cost": 1.0
+    }
+  ],
+  "commands": [
+    "python3 -B scripts/run_experiment.py",
+    "python3 -B scripts/check_model.py"
+  ],
+  "conditions": {
+    "homogeneous": [
+      -1,
+      -1,
+      -1
+    ],
+    "mixed": [
+      -1,
+      -1,
+      1
+    ]
+  },
+  "cross_action_costs": [
+    0.1,
+    1.0
+  ],
+  "dose_scale": 0.1,
+  "extremist_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "focal_platform": 0,
+  "formulas": {
+    "alignment": "1 - abs(preference - governance)/2",
+    "attack_payoff": "attack_benefit * dose * victim_count - action_cost",
+    "dose": "permeability(target) * dose_scale",
+    "extremist_home_score": "alignment - movement_cost",
+    "extremist_realized_welfare": "alignment_at_chosen_home - movement_cost + attack_payoff",
+    "mainstream_home_score": "alignment - movement_cost - prior_harm/prior_population",
+    "mainstream_realized_welfare": "alignment_at_chosen_home - movement_cost - all_received_harm",
+    "permeability": "bundled with governance: -1 -> 0.2, +1 -> 1.0"
+  },
+  "initial_homes": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2
+  ],
+  "local_action_cost": 0.0,
+  "mainstream_ids": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "movement_cost": 0.3,
+  "periods": 20,
+  "permeability_by_governance": {
+    "-1": 0.2,
+    "1": 1.0
+  },
+  "platform_count": 3,
+  "preferences": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -0.9,
+    -0.7,
+    -0.5,
+    -0.3,
+    -0.1,
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    -0.9,
+    -0.7,
+    -0.5,
+    -0.3,
+    -0.1,
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "provenance": {
+    "scripts/check_model.py": "e3c174d2587a1518490be9f36277ead53487eb232a4fd5c5899b5044b48aa574",
+    "scripts/report_diagnostics.py": "c746ab5832e66c83ef2930081fb6bfd66b199d778cc81d6b206add026df663f4",
+    "scripts/run_experiment.py": "e8b4b7b343ab897b7073551cb21df727b1b467eeaca554ba80f2bcb8a2fa00ed",
+    "scripts/supervisor_audit.py": "2f0f4770518ccea5af7bcd2896553b276250a2f369665206784a5760b535890e"
+  },
+  "purpose": "bounded platform-ecology pilot",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "status": "theoretical diagnostic; not an empirical estimate"
+}
